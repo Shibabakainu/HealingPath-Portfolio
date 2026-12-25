@@ -1,0 +1,42 @@
+{
+  "name": "Manual Render Starter Linux verification",
+  "on": {"workflow_dispatch": {}},
+  "permissions": {"contents": "read"},
+  "jobs": {
+    "verify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {"uses": "actions/checkout@v4", "with": {"persist-credentials": false}},
+        {
+          "name": "Build keyless verification image",
+          "run": "docker build -f verification/render_starter/Dockerfile -t healingpath-starter-verification ."
+        },
+        {
+          "name": "Run one-worker workloads with hard resource limits",
+          "run": "docker create --name healingpath-starter-verification --memory=512m --memory-swap=512m --cpus=0.5 --network=none --env HEALINGPATH_VERIFICATION_REVISION=${{ github.sha }} --mount type=volume,destination=/var/data healingpath-starter-verification\ndocker start -a healingpath-starter-verification"
+        },
+        {
+          "name": "Collect numeric report and check container outcome",
+          "if": "always()",
+          "run": "mkdir -p build/render_starter_linux\ndocker cp healingpath-starter-verification:/app/build/render_starter_linux/result.json build/render_starter_linux/result.json || true\nif docker inspect -f '{\"exit_code\": {{.State.ExitCode}}, \"oom_killed\": {{.State.OOMKilled}}}' healingpath-starter-verification > build/render_starter_linux/container.json; then\n  python -c 'import json; from pathlib import Path; p=Path(\"build/render_starter_linux\"); r=json.loads((p/\"result.json\").read_text()); s=json.loads((p/\"container.json\").read_text()); assert r[\"result\"]==\"PASS\" and r[\"linux_resource_verified\"] and s=={\"exit_code\":0,\"oom_killed\":False}'\nelse\n  exit 1\nfi"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "if": "always()",
+          "with": {
+            "name": "starter-numeric-verification",
+            "path": "build/render_starter_linux/*.json",
+            "retention-days": 3,
+            "if-no-files-found": "error"
+          }
+        },
+        {
+          "name": "Destroy disposable container and anonymous database volume",
+          "if": "always()",
+          "run": "docker rm -fv healingpath-starter-verification || true"
+        }
+      ]
+    }
+  }
+}

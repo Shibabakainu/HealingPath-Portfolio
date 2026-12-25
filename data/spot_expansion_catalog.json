@@ -1,0 +1,745 @@
+{
+  "schema_version": "staged-destinations-v1",
+  "reference_conditions": {
+    "ja": "通常の非イベント日の昼間、乾いた路面、一般公開区域を想定。植生は主に葉のある季節を基準とする。写真の季節とは独立。",
+    "en": "Ordinary non-event daytime visit on dry surfaces in public areas; vegetation judged mainly for the leaf-on season, independently of photo season."
+  },
+  "annotation_method": {
+    "ja": "既存の注釈手順による資料ベースの暫定判断。現地測定・研究者承認ではない。静けさは訪問者や季節で変動し、実測していない。",
+    "en": "Provisional desk judgments using the existing annotation protocol, not field measurements or researcher approval. Quietness varies with visitors and season and was not measured."
+  },
+  "spots": [
+    {
+      "spot_id": "tokyo-shinjuku-gyoen",
+      "name": {
+        "ja": "新宿御苑",
+        "en": "Shinjuku Gyoen National Garden"
+      },
+      "description": {
+        "ja": "池のある日本庭園、樹林、芝生広場を備える国民公園。",
+        "en": "A national garden with ponds, wooded areas and lawns."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.68716944444444,
+        "longitude": 139.71064444444445,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Shinjuku Gyoen",
+        "wikidata_id": "Q776863",
+        "source_url": "https://www.wikidata.org/wiki/Q776863",
+        "source_revision": 2537977520,
+        "source_precision_degrees": 2.777777777777778e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.5,
+      "tree_density": 0.5,
+      "quietness": 0.5,
+      "openness": 0.75,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "日本庭園の池と芝生を結ぶ園路。緑は豊富で、水辺と広場が混在する。樹木被覆は中程度、広場の開放感を想定。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "Paths between Japanese-garden ponds and lawns: abundant vegetation, a clear but not dominant water element, mixed tree cover and broad spaces. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "入園料・開園日・利用規則と入口を公式案内で確認。一般園路を想定し、全施設の段差解消は保証しない。",
+        "en": "Check admission, opening days, garden rules and entry gates. The scenario uses ordinary garden paths; step-free access to every facility is not guaranteed."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/index.html",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/access/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-mizumoto-park",
+      "name": {
+        "ja": "水元公園",
+        "en": "Mizumoto Park"
+      },
+      "description": {
+        "ja": "小合溜の水辺に沿い、広場や樹林が広がる都立公園。",
+        "en": "A metropolitan park beside Koaidame, with waterside landscapes, open spaces and woodland."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.786408333333334,
+        "longitude": 139.86925277777777,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Mizumoto Park",
+        "wikidata_id": "Q3541303",
+        "source_url": "https://www.wikidata.org/wiki/Q3541303",
+        "source_revision": 2520647471,
+        "source_precision_degrees": 2.777777777777778e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 1,
+      "tree_density": 0.75,
+      "quietness": 0.5,
+      "openness": 1,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "池沿いの広い空間と隣接する樹林の園路。水面が主景、周囲の緑と樹木も豊富。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "Broad pondside spaces and adjacent wooded paths: water dominates the view, with abundant vegetation and dense wooded sections. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "一般園地と有料施設を区別。水際に注意し、季節・催事の混雑や交通アクセスを確認。",
+        "en": "Distinguish general park areas from paid facilities. Take care at water edges and check access and seasonal/event crowds."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.tokyo-park.or.jp/park/mizumoto/index.html",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.tokyo-park.or.jp/park/mizumoto/index.html",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-showa-kinen-park",
+      "name": {
+        "ja": "国営昭和記念公園",
+        "en": "Showa Kinen Park"
+      },
+      "description": {
+        "ja": "芝生広場、日本庭園、池などがある国営公園。",
+        "en": "A national government park with lawns, a Japanese garden and ponds."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.707417,
+        "longitude": 139.394306,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Shōwa Memorial Park",
+        "wikidata_id": "Q3915473",
+        "source_url": "https://www.wikidata.org/wiki/Q3915473",
+        "source_revision": 2561738609,
+        "source_precision_degrees": 1e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.5,
+      "tree_density": 0.5,
+      "quietness": 0.5,
+      "openness": 1,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "広い芝生と日本庭園の池周辺を組み合わせる想定。緑が豊富で開放的、水と樹木は場所により混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "A combined lawn and Japanese-garden pond visit: abundant vegetation and very broad spaces, with water and tree cover varying by section. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "有料区域と無料区域、開園日・入口を確認。園内は広く、移動距離は選ぶ範囲に依存。",
+        "en": "Check paid/free zones, opening days and gates. Grounds are extensive; walking distance depends on the chosen area."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.showakinen-koen.jp/guide-english/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.showakinen-koen.jp/pamphlets/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-inokashira-park",
+      "name": {
+        "ja": "井の頭恩賜公園",
+        "en": "Inokashira Park"
+      },
+      "description": {
+        "ja": "井の頭池と樹林を中心とする都立公園。",
+        "en": "A metropolitan park centred on Inokashira Pond and surrounding woodland."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.698289,
+        "longitude": 139.571469,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Inokashira Park",
+        "wikidata_id": "Q1200884",
+        "source_url": "https://www.wikidata.org/wiki/Q1200884",
+        "source_revision": 2546122993,
+        "source_precision_degrees": 1e-05,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.75,
+      "tree_density": 0.75,
+      "quietness": 0.5,
+      "openness": 0.5,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "池周回の樹木に囲まれた園路。池が目立ち、木立は密で、開けた水面と木陰が混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "Tree-lined paths around the prominent pond: dense wooded surroundings with a mixture of open water views and shade. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "花見時期などは混雑。動物園・ボート等の施設利用と一般散策は別。水際と園路状況を確認。",
+        "en": "Expect seasonal crowds, especially blossom season. Zoo and boating facilities are separate from ordinary park walks. Check paths and water edges."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.tokyo-park.or.jp/park/inokashira/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/seibuk/inokashira/index.html",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-koganei-park",
+      "name": {
+        "ja": "小金井公園",
+        "en": "Koganei Park"
+      },
+      "description": {
+        "ja": "草地、桜、樹林のある都立公園。",
+        "en": "A metropolitan park with grass fields, cherry trees and woodland."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.715822,
+        "longitude": 139.512614,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Koganei Park",
+        "wikidata_id": "Q2856049",
+        "source_url": "https://www.wikidata.org/wiki/Q2856049",
+        "source_revision": 2480946028,
+        "source_precision_degrees": 1e-05,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0,
+      "tree_density": 0.5,
+      "quietness": 0.5,
+      "openness": 1,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "草地とその周囲の木立を巡る想定。緑は豊富で広い草地が中心、水景を体験範囲に含めない。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "A grass-field and surrounding-tree walk: abundant vegetation and broad open lawns; no meaningful water element in this reference scenario. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "有料施設の利用条件は別途確認。花見や催事の混雑、利用規則に注意。",
+        "en": "Check paid-facility conditions separately. Account for blossom/event crowds and park rules."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.tokyo-park.or.jp/park/koganei/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.tokyo-park.or.jp/park/koganei/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-mount-takao",
+      "name": {
+        "ja": "高尾山",
+        "en": "Mount Takao"
+      },
+      "description": {
+        "ja": "樹林の登山道と山頂周辺の自然を体験できる山。",
+        "en": "A mountain offering wooded hiking trails and nature around the summit."
+      },
+      "region": "tokyo",
+      "prefecture": "JP-13",
+      "location": {
+        "latitude": 35.625277777778,
+        "longitude": 139.24361111111,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Mount Takao",
+        "wikidata_id": "Q1329959",
+        "source_url": "https://www.wikidata.org/wiki/Q1329959",
+        "source_revision": 2560596865,
+        "source_precision_degrees": 0.00027777777777778,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 1,
+      "water": 0,
+      "tree_density": 1,
+      "quietness": 0.5,
+      "openness": 0.25,
+      "difficulty": 5,
+      "difficulty_notes": {
+        "ja": "登り・長い歩行を含む中程度の徒歩・ハイキング。",
+        "en": "Moderate walking/hiking with climbs and sustained walking."
+      },
+      "annotation_notes": {
+        "ja": "樹林内の登山道と山頂へのアプローチ。植生と樹木が支配的で、道は主に囲まれている。沢沿いコースや展望地点を主場面にしない。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "Wooded trails approaching the summit: vegetation and trees dominate and paths are mainly enclosed. Streamside routes and viewpoints are not the primary scenario. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "登り・階段・天候・通行規制を確認。ケーブルカーは中腹までで山頂には追加の徒歩移動が必要。容易・安全な登山は保証しない。",
+        "en": "Check climbs, steps, weather and trail restrictions. The cable car ends partway up; reaching the summit requires further walking. Ease and safety are not guaranteed."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.takaotozan.co.jp/about/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.takaotozan.co.jp/course/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-minoo-park",
+      "name": {
+        "ja": "箕面公園",
+        "en": "Minoh Park"
+      },
+      "description": {
+        "ja": "箕面大滝へ続く渓谷の園路と森林を備える府営公園。",
+        "en": "A prefectural park with forested valley paths leading to Minoh Falls."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.853888888889,
+        "longitude": 135.47194444444,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Minoh Falls",
+        "wikidata_id": "Q11603215",
+        "source_url": "https://www.wikidata.org/wiki/Q11603215",
+        "source_revision": 2508744903,
+        "source_precision_degrees": 0.00027777777777778,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 1,
+      "water": 1,
+      "tree_density": 1,
+      "quietness": 0.5,
+      "openness": 0.25,
+      "difficulty": 5,
+      "difficulty_notes": {
+        "ja": "登り・長い歩行を含む中程度の徒歩・ハイキング。",
+        "en": "Moderate walking/hiking with climbs and sustained walking."
+      },
+      "annotation_notes": {
+        "ja": "滝道の樹林と渓流、箕面大滝周辺。森林と水景が支配的で谷は囲まれた印象。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "The wooded waterfall approach, stream and Minoh Falls: forest and water dominate an enclosed valley setting. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "最新の通行規制・天候を確認。滝までの歩行、勾配、濡れた路面と水際に注意。紅葉期は混雑。",
+        "en": "Check current restrictions and weather. Allow for the walk to the falls, gradients, wet surfaces and water edges. Autumn foliage brings crowds."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.mino-park.jp/about/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.mino-park.jp/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-expo-commemoration-park",
+      "name": {
+        "ja": "万博記念公園",
+        "en": "Expo ’70 Commemorative Park"
+      },
+      "description": {
+        "ja": "自然文化園と日本庭園に芝生、樹木、池を備える公園。",
+        "en": "A park with lawns, trees and ponds in its Natural and Cultural Gardens and Japanese Garden."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.81012222,
+        "longitude": 135.5276,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Expo '70 Commemorative Park",
+        "wikidata_id": "Q4817249",
+        "source_url": "https://www.wikidata.org/wiki/Q4817249",
+        "source_revision": 2540169165,
+        "source_precision_degrees": 2.77777777778e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.75,
+      "tree_density": 0.5,
+      "quietness": 0.5,
+      "openness": 0.75,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "日本庭園の池と周辺の緑地を巡る想定。緑と水景が目立ち、樹木と広い空間が混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "A Japanese-garden pond and nearby green-space visit: abundant greenery, prominent water and mixed tree cover with broad spaces. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "入園料、開園日と入口を確認。イベント混雑や日本庭園の利用条件に注意。",
+        "en": "Check admission, opening days and gates. Account for event crowds and Japanese Garden entry conditions."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.expo70-park.jp/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.expo70-park.jp/guide/access/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-nagai-botanical-garden",
+      "name": {
+        "ja": "大阪市立長居植物園",
+        "en": "Nagai Botanical Garden"
+      },
+      "description": {
+        "ja": "大池、メタセコイア林、季節の植物を備える植物園。",
+        "en": "A botanical garden with a large pond, metasequoia woodland and seasonal plants."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.61055556,
+        "longitude": 135.52166667,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Nagai Botanical Garden",
+        "wikidata_id": "Q6149771",
+        "source_url": "https://www.wikidata.org/wiki/Q6149771",
+        "source_revision": 2512230204,
+        "source_precision_degrees": 0.00027777777777778,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.75,
+      "tree_density": 0.75,
+      "quietness": 0.5,
+      "openness": 0.5,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "大池と樹林を結ぶ園路を想定。水景が目立ち、豊かな緑と密な木立、開けた場所が混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "Paths between the main pond and woodland: prominent water, abundant vegetation and dense wooded sections mixed with open spaces. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "入園料・休園日を確認。季節展示や夜間イベントとは条件が異なる。園路状況を確認。",
+        "en": "Check admission and closure days. Seasonal exhibitions and night events have separate conditions. Check path conditions."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://botanical-garden.nagai-park.jp/about/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://botanical-garden.nagai-park.jp/guide/download/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-tsurumi-ryokuchi",
+      "name": {
+        "ja": "花博記念公園鶴見緑地",
+        "en": "Tsurumi Ryokuchi Park"
+      },
+      "description": {
+        "ja": "大芝生、池、庭園や風車の丘を備える都市公園。",
+        "en": "An urban park with a broad lawn, pond, gardens and a windmill hill."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.713389,
+        "longitude": 135.574722,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Tsurumiryokuchi Expo '90 Commemorative Park",
+        "wikidata_id": "Q11615139",
+        "source_url": "https://www.wikidata.org/wiki/Q11615139",
+        "source_revision": 2367555788,
+        "source_precision_degrees": 1e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.5,
+      "tree_density": 0.5,
+      "quietness": 0.5,
+      "openness": 1,
+      "difficulty": 3,
+      "difficulty_notes": {
+        "ja": "小さな勾配を含む園内散策。",
+        "en": "Park walking including minor gradients."
+      },
+      "annotation_notes": {
+        "ja": "大芝生と庭園・池周辺を巡る想定。広い空間と豊かな植生が中心、水と樹木は区間により混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "A broad lawn, garden and pond visit: very wide spaces and abundant vegetation, with water and tree cover varying by section. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "丘の勾配と各施設の条件を確認。池や花壇に入らず、公園の利用規則に従う。",
+        "en": "Check hill gradients and individual facility conditions. Stay out of ponds and flower beds and follow park rules."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.tsurumi-ryokuchi.jp/guidelines/index.html",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://parksgreenery.city.osaka.lg.jp/article/expo_park13/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-castle-park",
+      "name": {
+        "ja": "大阪城公園",
+        "en": "Osaka Castle Park"
+      },
+      "description": {
+        "ja": "堀、樹木、庭園が城跡を囲む都市公園。",
+        "en": "An urban park with moats, trees and gardens surrounding the castle grounds."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.687378,
+        "longitude": 135.525844,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Osaka Castle Park",
+        "wikidata_id": "Q150118",
+        "source_url": "https://www.wikidata.org/wiki/Q150118",
+        "source_revision": 2561773313,
+        "source_precision_degrees": 2.77777777778e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.5,
+      "water": 0.75,
+      "tree_density": 0.5,
+      "quietness": 0.25,
+      "openness": 0.75,
+      "difficulty": 2,
+      "difficulty_notes": {
+        "ja": "通常の園路散策を想定。段差・混雑・個人差は別途確認。",
+        "en": "Ordinary garden/park paths; check steps, crowds and individual needs separately."
+      },
+      "annotation_notes": {
+        "ja": "外堀沿いの園路と周辺緑地。堀の水景が目立つ一方、市街地や人工物も多い。都市・観光混雑を考慮して静けさは低め。",
+        "en": "Outer-moat paths and adjacent green space: prominent water, mixed vegetation and built surroundings. A low quietness estimate reflects the urban tourist setting."
+      },
+      "access_caveats": {
+        "ja": "天守閣や一部庭園は別料金・開場条件あり。階段や混雑は経路により異なる。",
+        "en": "The castle tower and some gardens have separate admission and opening conditions. Steps and crowds vary by route."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://www.osakacastlepark.jp/flower/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://www.osakacastlepark.jp/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-hattori-ryokuchi",
+      "name": {
+        "ja": "服部緑地",
+        "en": "Hattori Ryokuchi Park"
+      },
+      "description": {
+        "ja": "樹林、池、草地や花壇を備える府営公園。",
+        "en": "A prefectural park with woodland, ponds, grass areas and flower beds."
+      },
+      "region": "osaka",
+      "prefecture": "JP-27",
+      "location": {
+        "latitude": 34.77653611,
+        "longitude": 135.48496389,
+        "kind": "FACILITY_REFERENCE_NOT_ENTRANCE",
+        "identity": "Hattori Ryokuchi Park",
+        "wikidata_id": "Q278843",
+        "source_url": "https://www.wikidata.org/wiki/Q278843",
+        "source_revision": 2517636791,
+        "source_precision_degrees": 2.77777777778e-06,
+        "notes": {
+          "ja": "施設の代表位置。承認済み入口・経路目標ではない。箕面は園内の箕面大滝、高尾山は山頂の位置。",
+          "en": "Facility reference only, not an approved entrance or route target. Minoh uses the falls inside the park; Takao uses the summit."
+        }
+      },
+      "greenery": 0.75,
+      "water": 0.5,
+      "tree_density": 0.75,
+      "quietness": 0.5,
+      "openness": 0.75,
+      "difficulty": 3,
+      "difficulty_notes": {
+        "ja": "小さな勾配を含む園内散策。",
+        "en": "Park walking including minor gradients."
+      },
+      "annotation_notes": {
+        "ja": "樹林・池・草地の園路を組み合わせる想定。豊かな緑と密な木立、水辺と広い区間が混在。 静けさは混雑と自然音が混在する暫定中間値。",
+        "en": "A combined woodland, pond and grass-area walk: abundant greenery and dense wooded sections, with water features and broad spaces. Quietness uses a provisional middle value for mixed visitor and natural sound conditions."
+      },
+      "access_caveats": {
+        "ja": "勾配と施設ごとの利用条件を確認。植物園など別管理施設の入園条件は一般園地と異なる。",
+        "en": "Check gradients and facility-specific conditions. Separately managed facilities, including the arboretum, have different admission conditions."
+      },
+      "references": [
+        {
+          "title": "Official destination information",
+          "url": "https://hattori-ryokuchi.com/guide/",
+          "checked_on": "2026-11-09"
+        },
+        {
+          "title": "Official access / map / visitor rules",
+          "url": "https://hattori-ryokuchi.com/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "researcher_review": "PROVISIONAL",
+      "activation_status": "STAGED_ORIGIN_REQUIRED",
+      "canonical_ranking_active": false,
+      "internal_route_ready": false
+    }
+  ]
+}

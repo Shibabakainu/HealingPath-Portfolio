@@ -1,0 +1,10 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {create,validate}=require('../profile-state.js');
+const value={green_pref:.55,water_pref:.60,open_pref:.65,max_accept_min:37.5,transport_mode:'car',revision:3};
+test('exact canonical numeric fields retained',()=>assert.deepEqual(validate(value),value));
+test('invalid numeric, revision and transport fields rejected',()=>{for(const patch of [{green_pref:'medium'},{water_pref:NaN},{open_pref:Infinity},{green_pref:-.1},{max_accept_min:0},{revision:0},{revision:1.5},{transport_mode:'flight'}])assert.throws(()=>validate({...value,...patch}))});
+test('load deduplicates and caches; refresh explicit',async()=>{let calls=0;const p=create({request:async()=>{calls++;return value}});await Promise.all([p.load(),p.load()]);await p.load();assert.equal(calls,1);await p.load(true);assert.equal(calls,2)});
+test('save uses backend revision, waits for canonical response',async()=>{let received;const p=create({request:async()=>value,write:async(path,body,method)=>{received={path,body,method};return {...value,green_pref:.65,revision:4}}});await p.load();const {revision,...input}=value;const next=await p.save(input);assert.equal(received.body.expected_revision,3);assert.equal(received.method,'PUT');assert.equal(next.revision,4);assert.equal(p.get().green_pref,.65)});
+test('failed load invalidates state; no defaults',async()=>{let fail=false;const p=create({request:async()=>{if(fail)throw new Error('offline');return value}});await p.load();fail=true;await assert.rejects(p.load(true));assert.equal(p.get(),null)});
+test('conflict invalidates state then canonical refresh',async()=>{const p=create({request:async()=>value,write:async()=>{throw Object.assign(new Error('conflict'),{status:409})}});await p.load();const {revision,...input}=value;await assert.rejects(p.save(input));assert.equal(p.get(),null);await p.load(true);assert.deepEqual(p.get(),value)});
+test('late profile load cannot restore cleared identity',async()=>{let done;const p=create({request:()=>new Promise(r=>done=r)});const pending=p.load();p.clear();done(value);await assert.rejects(pending);assert.equal(p.get(),null)});

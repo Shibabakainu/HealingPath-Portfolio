@@ -1,0 +1,135 @@
+[
+  {
+    "spot_id": "kobe-forest-botanical-garden",
+    "latitude": 34.73761111,
+    "longitude": 135.181,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=111568329",
+    "source_title": "神戸市立森林植物園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "suma-rikyu-park",
+    "latitude": 34.65388889,
+    "longitude": 135.1175,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=111140324",
+    "source_title": "須磨離宮公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "sorakuen-garden",
+    "latitude": 34.6925,
+    "longitude": 135.182,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=105670032",
+    "source_title": "相楽園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "kikuseidai",
+    "latitude": 34.73416667,
+    "longitude": 135.20638889,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=109619325",
+    "source_title": "掬星台",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "rokko-alpine-botanical-garden",
+    "latitude": 34.76225,
+    "longitude": 135.24158333,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=106047057",
+    "source_title": "六甲高山植物園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "rokko-garden-terrace",
+    "latitude": 34.76361111,
+    "longitude": 135.24611111,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=106984167",
+    "source_title": "六甲ガーデンテラス",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "sumaura-park",
+    "latitude": 34.64244444,
+    "longitude": 135.09783333,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=106413075",
+    "source_title": "須磨浦公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "azur-maiko",
+    "latitude": 34.62797222,
+    "longitude": 135.0405,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=105688020",
+    "source_title": "舞子海水浴場",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "kobe-sports-park",
+    "latitude": 34.68055556,
+    "longitude": 135.07780556,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=109709290",
+    "source_title": "神戸総合運動公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "hiyodorigoe-forest-park",
+    "latitude": 34.69472222,
+    "longitude": 135.12972222,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=110930385",
+    "source_title": "ひよどりごえ森林公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "okusuma-park",
+    "latitude": 34.66302778,
+    "longitude": 135.10111111,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=108114701",
+    "source_title": "奥須磨公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "kabutoyama-forest-park",
+    "latitude": 34.77244444,
+    "longitude": 135.33458333,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=104494629",
+    "source_title": "兵庫県立甲山森林公園",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "shukugawa-riverside-greenway",
+    "latitude": 34.73555556,
+    "longitude": 135.32894444,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=107140061",
+    "source_title": "夙川河川敷緑地",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "kobe-fruit-flower-park-ozo",
+    "latitude": 34.8465733,
+    "longitude": 135.1915292,
+    "kind": "facility_reference",
+    "source": "https://fruit-flowerpark.jp/access/",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "spot_id": "maiko-park",
+    "latitude": 34.63125,
+    "longitude": 135.03572222,
+    "kind": "facility_reference",
+    "source": "https://ja.wikipedia.org/w/index.php?oldid=105687788",
+    "checked_on": "2026-11-13"
+  }
+]

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealingPath demo UI verification</title>
+<style>body{margin:0}iframe{border:0;display:block;width:100%;height:100vh}#test-results{display:none}</style>
+<iframe id="app" title="HealingPath test preview"></iframe>
+<pre id="test-results">RUNNING</pre>
+<script>
+// Local demo verification only. The iframe uses the existing session flag.
+sessionStorage.setItem('healingPathLoggedIn','true');
+const frame=document.getElementById('app');
+const report=document.getElementById('test-results');
+const checks=[];
+const errors=[];
+const params=new URLSearchParams(location.search);
+if(params.has('width')) frame.style.width=Number(params.get('width'))+'px';
+const assert=(condition,label)=>{if(!condition) throw new Error(label);checks.push(label);};
+const waitFor=async(test)=>{for(let i=0;i<150;i++){if(test())return;await new Promise(r=>setTimeout(r,30));}throw new Error('Timed out waiting for UI');};
+frame.onload=async function(){
+  try{
+    const app=frame.contentWindow;
+    const doc=frame.contentDocument;
+    app.addEventListener('error',e=>errors.push(e.message));
+    app.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+    app.console.error=(...args)=>errors.push(args.join(' '));
+    const response=await fetch('http://127.0.0.1:8000/api/recommendations',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({state:{stress_level:7,cognitive_fatigue:6,social_need:0},profile:{green_pref:0.7,water_pref:0.6,open_pref:0.5},max_accept_min:60})
+    });
+    assert(response.ok,'Live POST /api/recommendations succeeds');
+    const data=await response.json();
+    doc.getElementById('recommendation-button').click();
+    await waitFor(()=>doc.querySelectorAll('.recommendation-card').length===6);
+    assert(app.cur===1,'Screen 1 request opens Screen 2');
+    const cards=[...doc.querySelectorAll('.recommendation-card')];
+    assert(cards.length===6,'Exactly six cards');
+    assert(doc.querySelectorAll('.screen.is-active:not([hidden])').length===1,'Only the current screen is visible');
+    assert(cards.every((card,i)=>card.dataset.spotId===data.recommendations[i].spot_id),'API ranking preserved for all six cards');
+    assert(cards.every((card,i)=>card.querySelector('.rank-badge').textContent.startsWith('#'+(i+1))),'Ranks #1 through #6 displayed');
+    cards.forEach((card,i)=>{
+      const box=card.getBoundingClientRect();
+      const media=card.querySelector('.spot-media');
+      const imageBox=media.getBoundingClientRect();
+      assert(imageBox.width>100&&imageBox.height>50,'Card '+(i+1)+' has a visible image area');
+      assert(Math.abs(imageBox.width/imageBox.height-16/9)<.02,'Card '+(i+1)+' image is 16:9');
+      assert(imageBox.left>=box.left&&imageBox.right<=box.right&&imageBox.height<=250,'Card '+(i+1)+' image is contained and bounded');
+      assert(!!media.querySelector('img')||!!media.querySelector('.image-placeholder-label'),'Card '+(i+1)+' has a photo or placeholder');
+    });
+    cards.forEach((card,i)=>{
+      const rec=data.recommendations[i];
+      const scores=[...card.querySelectorAll('progress')];
+      assert(scores.every((p,j)=>Math.abs(p.value-[rec.match_score,rec.feasibility,rec.final_score][j])<1e-12),'Card '+rec.rank+' scores equal API values');
+      card.querySelector('button').click();
+      assert(app.cur===2&&app.selectedRecommendation.spot_id===rec.spot_id,'Card '+rec.rank+' opens the matching detail');
+      assert(doc.getElementById('detail-spot-name').textContent===rec.spot_name&&doc.getElementById('detail-area').textContent===rec.area,'Detail '+rec.rank+' matches name and area');
+      assert(doc.getElementById('detail-vector').textContent.includes(rec.spot_vector[0].toFixed(2)),'Environmental annotation visible');
+      doc.querySelector('.back-link').click();
+      assert(app.cur===1,'Detail returns to Screen 2');
+    });
+    app.selectRecommendation(data.recommendations[5]);
+    doc.querySelector('.detail-activities .primary-btn').click();
+    assert(app.cur===3,'Selected destination continues to Screen 4');
+    doc.querySelector('.step-item').click();
+    assert(doc.getElementById('ck1').textContent==='✅','Guide checkbox still works');
+    doc.querySelector('.screen:nth-child(4) .primary-btn').click();
+    assert(app.cur===4&&doc.getElementById('reflection-spot-name').textContent.includes(data.recommendations[5].spot_name),'Screen 5 retains selected destination');
+    app.renderRecommendations(data.recommendations.slice(0,2));
+    assert(doc.querySelectorAll('.recommendation-card').length===2&&doc.getElementById('result-count').textContent==='Top 2','Fewer available results are shown without fabrication');
+    const missing=app.createSpotImage({spot_id:'unknown-spot',spot_name:'Test',rank:1},false);
+    assert(!missing.querySelector('img')&&missing.textContent.includes('現地写真ではありません'),'Unmapped image uses labeled illustration');
+    // Invalid image data exercises the actual error event without a network 404.
+    const photo=app.createSpotImage(data.recommendations[0],true);
+    doc.getElementById('detail-image').replaceChildren(photo);
+    const broken=photo.querySelector('img');
+    broken.src='data:image/jpeg;base64,aW52YWxpZA==';
+    await waitFor(()=>!broken.hasAttribute('src'));
+    assert(broken.hidden&&!photo.querySelector('.image-placeholder-label').hidden,'Failed photo is hidden and fallback remains visible');
+    app.renderRecommendations(data.recommendations);
+    app.goTo(1);
+    const visiblePhotos=[...doc.querySelectorAll('.recommendation-card img')];
+    visiblePhotos.forEach(img=>img.loading='eager');
+    await waitFor(()=>visiblePhotos.every(img=>img.complete&&img.naturalWidth>0&&!img.hidden));
+    assert(visiblePhotos.every(img=>!img.hidden),'All five local destination photos load without broken icons');
+    const grid=doc.getElementById('recommendations-container');
+    const columns=app.getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    assert(columns===(grid.clientWidth>=960?3:grid.clientWidth>=600?2:1),'Grid columns follow available container width');
+    assert(doc.documentElement.scrollWidth<=app.innerWidth,'No page horizontal overflow');
+    assert([...grid.children].every(card=>card.scrollWidth<=card.clientWidth),'No card horizontal overflow');
+    assert(app.getComputedStyle(doc.querySelector('.results-screen')).overflowY==='visible','Results use page scrolling, not a nested viewport');
+    if(app.innerWidth>=900)assert(doc.querySelector('.app-shell').clientWidth>800,'Desktop shell expands beyond phone width');
+    if(params.get('screen')==='detail'){
+      app.selectRecommendation(data.recommendations[params.get('fallback')==='1'?4:0]);
+      const img=doc.querySelector('#detail-image img');
+      if(img)await waitFor(()=>img.complete&&img.naturalWidth>0);
+      const hero=doc.getElementById('detail-image').getBoundingClientRect();
+      const info=doc.querySelector('.detail-info').getBoundingClientRect();
+      if(app.innerWidth>=900){
+        assert(info.left>=hero.right&&Math.abs(info.top-hero.top)<2,'Desktop detail places image left and information right');
+        assert(doc.querySelector('.hero-media').clientHeight<=340,'Desktop hero height is bounded');
+      }else{
+        assert(info.top>=hero.bottom,'Mobile detail stacks information below the image');
+      }
+      assert(doc.getElementById('detail-rank').textContent.startsWith('#'),'Detail rank appears in the top toolbar');
+      assert(doc.querySelector('.detail-screen').scrollWidth<=doc.querySelector('.detail-screen').clientWidth,'No detail horizontal overflow');
+    }
+    assert(errors.length===0,'No captured JavaScript or console errors');
+    report.textContent=JSON.stringify({status:'PASS',width:app.innerWidth,checks,errors},null,2);
+    document.title='PASS: HealingPath demo UI';
+  }catch(error){
+    report.textContent=JSON.stringify({status:'FAIL',message:error.message,checks,errors},null,2);
+    document.title='FAIL: HealingPath demo UI';
+  }
+};
+frame.src='../HealingPath_Prototype.html';
+</script>
+</html>

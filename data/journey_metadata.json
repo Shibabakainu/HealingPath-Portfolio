@@ -1,0 +1,170 @@
+[
+  {
+    "spot_id": "kobe-forest-botanical-garden",
+    "spot_name": "神戸市立森林植物園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.kobe-park.or.jp/shinrin/traffic/train-bus/",
+    "access_note": "正門・料金所への入口は公式アクセス情報で確認してください。駐車場・バス停の配置変更があるため、園の中心点を入口として案内しません。"
+  },
+  {
+    "spot_id": "aina-satoyama-park",
+    "spot_name": "あいな里山公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://kobe-kaikyopark.kkr.mlit.go.jp/access",
+    "access_note": "徒歩では藍那歩行者口を確認してください。藍那駅、車の料金ゲート、他の連絡口は別の場所です。入口後も園内移動が必要です。"
+  },
+  {
+    "spot_id": "suma-rikyu-park",
+    "spot_name": "神戸市立須磨離宮公園",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://www.kobe-park.or.jp/rikyu/access/train-bus/",
+    "access_note": "正門到着後も入園手続きと、噴水広場・植物展示・潮見台休憩所までの園内移動が必要です。",
+    "arrival": {
+      "label": "正門（本園）南側歩行者ゲート",
+      "latitude": 34.65159,
+      "longitude": 135.11668,
+      "type": "public_entrance",
+      "access_stage_type": "additional_access_required"
+    }
+  },
+  {
+    "spot_id": "sorakuen-garden",
+    "spot_name": "神戸市立相楽園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://sorakuen.com/map/",
+    "access_note": "南側の正門・入園手続きは公式案内をご確認ください。庭園内には石橋や段差があり、入口と池の鑑賞場所は別です。"
+  },
+  {
+    "spot_id": "nunobiki-herb-garden",
+    "spot_name": "神戸布引ハーブ園／ロープウェイ",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://www.kobeherb.com/access/",
+    "access_note": "目的地は山頂駅側の展望プラザです。山麓駅の乗車・入園手続き、ロープウェイ等の移動と、他の庭園への移動は別です。徒歩の概算に乗車・待ち時間は含みません。ハイキングでの入園条件も公式案内で確認してください。",
+    "arrival": {
+      "label": "山頂駅側・展望プラザ（園内の展望地点）",
+      "latitude": 34.71718,
+      "longitude": 135.19125,
+      "type": "experience_entry",
+      "access_stage_type": "experience_area"
+    }
+  },
+  {
+    "spot_id": "nunobiki-falls",
+    "spot_name": "布引の滝",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://www.feel-kobe.jp/facilities/0000000093/",
+    "access_note": "目的地は雄滝前の歩道橋上の展望地点です。新神戸駅側からは坂道・階段を含む徒歩移動があり、他の滝や休憩所への移動は別です。橋の通行を妨げない場所を現地で確認してください。",
+    "arrival": {
+      "label": "雄滝前・狭ご路も橋の展望地点（歩道橋上）",
+      "latitude": 34.70932,
+      "longitude": 135.19356,
+      "type": "experience_entry",
+      "access_stage_type": "experience_area"
+    }
+  },
+  {
+    "spot_id": "kikuseidai",
+    "spot_name": "掬星台",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://kobe-rokko.jp/pickup/6477/",
+    "access_note": "目的地は掬星台の展望広場内です。山上への交通と、星の駅から広場への移動は別途確認してください。徒歩計算にはケーブル・ロープウェイの乗車や待ち時間を含みません。",
+    "arrival": {
+      "label": "掬星台の展望広場（地図上の展望地点）",
+      "latitude": 34.73395,
+      "longitude": 135.2067,
+      "type": "experience_entry",
+      "access_stage_type": "experience_area"
+    }
+  },
+  {
+    "spot_id": "rokko-alpine-botanical-garden",
+    "spot_name": "六甲高山植物園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.rokkosan.com/hana/",
+    "access_note": "東入口・西入口とバス停は別の場所です。山上交通、入園手続きと園内移動を公式アクセス情報で確認してください。"
+  },
+  {
+    "spot_id": "rokko-garden-terrace",
+    "spot_name": "六甲ガーデンテラス",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.rokkosan.com/gt/",
+    "access_note": "バス停と展望テラス・デッキ・塔は別の場所です。山上交通、園内の歩行や階段を公式案内で確認してください。"
+  },
+  {
+    "spot_id": "sumaura-park",
+    "spot_name": "須磨浦公園",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://www.kobe-park.or.jp/park/sumaura/",
+    "access_note": "駅の出入口は山麓公園への基点です。松林までの移動は別途確認してください。山上遊園・ロープウェイ・山頂はこの目的地に含みません。",
+    "arrival": {
+      "label": "山陽須磨浦公園駅の来訪者出入口（山麓公園へのアクセス参照点）",
+      "latitude": 34.63788,
+      "longitude": 135.10044,
+      "type": "station_reference",
+      "access_stage_type": "additional_access_required"
+    }
+  },
+  {
+    "spot_id": "azur-maiko",
+    "spot_name": "アジュール舞子",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.kobe-park.or.jp/azur/access/",
+    "access_note": "西側の園路への入口は、西駐車場・管理事務所側の公式アクセス情報をご確認ください。砂浜、東側の入口、隣の舞子公園は別です。"
+  },
+  {
+    "spot_id": "maiko-park",
+    "spot_name": "兵庫県立舞子公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://hyogo-maikopark.jp/",
+    "access_note": "駅側の歩道橋・階段から芝生広場や海沿いへ進む道は、公式の写真付き案内をご確認ください。アジュール舞子や有料の海上施設とは別です。"
+  },
+  {
+    "spot_id": "kobe-fruit-flower-park-ozo",
+    "spot_name": "神戸フルーツ・フラワーパーク大沢",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://fruit-flowerpark.jp/access/",
+    "access_note": "中央広場へ向かう入園ゲートを公式園内マップで確認してください。ホテル、駐車場、果樹園、各施設の入口は別です。"
+  },
+  {
+    "spot_id": "kobe-sports-park",
+    "spot_name": "神戸総合運動公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.kobe-park.or.jp/sougou/access/",
+    "access_note": "駅と公園内の広場・自然エリアは別です。駅からの出口、園路と選んだ自然エリアへの移動を公式アクセス・園内マップで確認してください。"
+  },
+  {
+    "spot_id": "hiyodorigoe-forest-park",
+    "spot_name": "ひよどりごえ森林公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.kobe-park.or.jp/park/hiyodori/access/",
+    "access_note": "北園のひよどり台メイン出入口は公式マップで確認してください。南園の眺望エリアへは橋を経由する別の移動が必要です。近隣の公園・墓園とは別です。"
+  },
+  {
+    "spot_id": "okusuma-park",
+    "spot_name": "奥須磨公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://www.kobe-park.or.jp/park/okusuma/access/",
+    "access_note": "奥須磨公園前バス停側の公園入口と、池・芝生広場までの道は公式アクセス情報で確認してください。池ごとに園内移動が必要です。"
+  },
+  {
+    "spot_id": "kabutoyama-forest-park",
+    "spot_name": "兵庫県立甲山森林公園",
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "official_access_url": "https://kabutoyama-park.com/access",
+    "access_note": "正面入口とパークセンター、他の入口は別です。池・レストハウス・展望台への園内移動を公式マップで確認してください。山頂への登山は含みません。"
+  },
+  {
+    "spot_id": "shukugawa-riverside-greenway",
+    "spot_name": "夙川河川敷緑地",
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "official_access_url": "https://www.nishi.or.jp/access/koen/shukugawa.html",
+    "access_note": "目的地はこほろぎばし西詰の河川沿いの地点です。河岸への下り口や立ち止まる場所を保証しません。季節の通行案内と河川の状況を確認してください。",
+    "arrival": {
+      "label": "こほろぎばし西詰（公道から歩道橋への接続点）",
+      "latitude": 34.74355,
+      "longitude": 135.32863,
+      "type": "experience_entry",
+      "access_stage_type": "experience_area"
+    }
+  }
+]

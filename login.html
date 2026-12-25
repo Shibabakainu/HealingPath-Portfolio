@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="healingpath-api-base" content="">
+<title>HealingPath — ログイン</title>
+<link rel="stylesheet" href="styles.css?v=20261105-home-gallery">
+<link rel="stylesheet" href="product-ui.css?v=20261121-readable-type">
+<link rel="icon" type="image/svg+xml" href="assets/spots/placeholder.svg">
+</head>
+<body class="entry-page product-site">
+  <div class="locale-control" data-i18n-ignore><label for="locale-select">言語 / Language</label><select id="locale-select" data-locale-selector aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></div>
+  <div class="phone">
+    <aside class="auth-visual"><img src="assets/researcher_photos/public/kappa_bridge.webp" alt="研究者撮影の上高地・河童橋のイメージ写真"><div class="auth-visual-copy"><h2>自然との出会いを、<br>あなたのペースで。</h2><p>研究者撮影・許可により使用。おすすめ地点や確認済みの経路の写真ではありません。</p></div></aside>
+    <main class="login-screen">
+      <div class="login-mark">🌿</div>
+      <h1 class="login-title">HealingPath</h1>
+      <p class="login-subtitle">あなたに合った自然体験を見つける</p>
+      <form class="login-form" id="loginForm" novalidate>
+        <label for="participant_username">ユーザー名</label>
+        <input id="participant_username" name="participant_username" type="text" autocomplete="username" required maxlength="32">
+        <label for="password">パスワード</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="パスワードを入力" required minlength="10" maxlength="128">
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="primary-btn" type="submit">ログイン</button>
+      </form>
+      <button id="demo-entry" type="button" class="primary-btn">デモを試す</button>
+      <p class="auth-link">アカウントをお持ちでない方は <a href="register.html">新規登録</a></p>
+      <p class="login-footer">自然の中で、心を整える。</p>
+    </main>
+  </div>
+  <script src="localization-messages.js"></script>
+  <script src="spot-display.js"></script>
+  <script src="localization.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="auth-pages.js"></script>
+  <script src="site-ui.js"></script>
+</body>
+</html>

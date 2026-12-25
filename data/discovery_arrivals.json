@@ -1,0 +1,293 @@
+{
+  "schema_version": "transit-access-targets-v1",
+  "arrivals": [
+    {
+      "spot_id": "tokyo-shinjuku-gyoen",
+      "label": {
+        "ja": "新宿御苑・新宿門",
+        "en": "Shinjuku Gyoen — Shinjuku Gate"
+      },
+      "region": "tokyo",
+      "kind": "public_entrance",
+      "waypoint": {
+        "address": "新宿御苑 新宿門, 東京都新宿区, 日本"
+      },
+      "official_access_url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/access/",
+      "notes": {
+        "ja": "環境省のアクセス地図と道順に新宿門が明記されている。",
+        "en": "The Ministry access map and walking directions explicitly identify Shinjuku Gate."
+      },
+      "remaining_access": {
+        "ja": "門での入園手続き後、日本庭園の池や芝生までは園内移動が必要。開園日・入園規則を確認。",
+        "en": "Admission at the gate and walking inside to the Japanese-garden ponds and lawns remain separate. Check opening days and garden rules."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-mizumoto-park",
+      "label": {
+        "ja": "水元公園バス停（京成バス）",
+        "en": "Mizumoto Koen bus stop (Keisei Bus)"
+      },
+      "region": "tokyo",
+      "kind": "bus_stop_access",
+      "waypoint": {
+        "address": "水元公園 バス停 京成バス, 東京都葛飾区, 日本"
+      },
+      "official_access_url": "https://www.tokyo-park.or.jp/park/mizumoto/index.html",
+      "notes": {
+        "ja": "公園公式交通案内が金町方面から水元公園バス停を指定している。",
+        "en": "The official park access instructions specify Mizumoto Koen bus stop on the approach from Kanamachi."
+      },
+      "remaining_access": {
+        "ja": "推定はバス停まで。公式案内ではバス停から公園まで徒歩移動があり、その後も水辺や樹林への移動が必要。",
+        "en": "The estimate ends at the bus stop. The official approach requires walking onward to the park, followed by walking to the waterside and woodland."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-showa-kinen-park",
+      "label": {
+        "ja": "西立川駅（JR青梅線・公園口）",
+        "en": "Nishi-Tachikawa Station (JR Ome Line; park approach)"
+      },
+      "region": "tokyo",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "西立川駅 JR青梅線, 東京都立川市, 日本"
+      },
+      "official_access_url": "https://www.showakinen-koen.jp/access/",
+      "notes": {
+        "ja": "公式アクセス表に青梅線西立川駅の公園口から西立川ゲートへの経路がある。推定の目標は駅で、ゲートそのものではない。",
+        "en": "The official access table identifies the approach from the park-side exit of JR Nishi-Tachikawa Station to Nishi-Tachikawa Gate. The estimate targets the station, not the gate itself."
+      },
+      "remaining_access": {
+        "ja": "推定は駅まで。西立川ゲートまでの徒歩移動、入園手続きと、広い園内を芝生・日本庭園まで進む移動は別。",
+        "en": "The estimate ends at the station. Walking to Nishi-Tachikawa Gate, admission and further walking across the extensive park to lawns and the Japanese Garden are separate."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-inokashira-park",
+      "label": {
+        "ja": "井の頭公園駅（京王井の頭線）",
+        "en": "Inokashira-koen Station (Keio Inokashira Line)"
+      },
+      "region": "tokyo",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "井の頭公園駅 京王井の頭線, 東京都三鷹市, 日本"
+      },
+      "official_access_url": "https://www.tokyo-park.or.jp/park/inokashira/",
+      "notes": {
+        "ja": "公園公式交通案内が京王井の頭線の井の頭公園駅からの徒歩アクセスを指定している。",
+        "en": "The official park access instructions identify the walk from Keio Inokashira-koen Station."
+      },
+      "remaining_access": {
+        "ja": "推定は駅まで。駅から公園に入り、池の周囲や樹林への徒歩移動が必要。駅到着は体験場所への到着ではない。",
+        "en": "The estimate ends at the station. Walking onward into the park and around the pond or woodland remains necessary; station arrival is not experience arrival."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-koganei-park",
+      "label": {
+        "ja": "小金井公園西口バス停（西武バス）",
+        "en": "Koganei Koen Nishiguchi bus stop (Seibu Bus)"
+      },
+      "region": "tokyo",
+      "kind": "bus_stop_access",
+      "waypoint": {
+        "address": "小金井公園西口 バス停 西武バス, 東京都小金井市, 日本"
+      },
+      "official_access_url": "https://www.tokyo-park.or.jp/park/koganei/",
+      "notes": {
+        "ja": "公園公式交通案内が武蔵小金井・花小金井から小金井公園西口バス停を指定している。",
+        "en": "The official park access instructions specify Koganei Koen Nishiguchi bus stop from Musashi-Koganei or Hana-Koganei."
+      },
+      "remaining_access": {
+        "ja": "推定はバス停まで。入口から草地と樹林への園内移動が必要。有料施設の利用条件は別途確認。",
+        "en": "The estimate ends at the bus stop. Walking from the entrance to lawns and woodland remains necessary. Check paid-facility conditions separately."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "tokyo-mount-takao",
+      "label": {
+        "ja": "高尾山口駅（京王高尾線・登山アクセス）",
+        "en": "Takaosanguchi Station (Keio; trail access)"
+      },
+      "region": "tokyo",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "高尾山口駅 京王高尾線, 東京都八王子市, 日本"
+      },
+      "official_access_url": "https://www.takaotozan.co.jp/trafic/",
+      "notes": {
+        "ja": "高尾登山電鉄公式交通案内が高尾山口駅から清滝駅・登山側への徒歩アクセスを指定している。",
+        "en": "The mountain railway operator identifies Takaosanguchi Station and the onward walk to Kiyotaki cable-car station and the trail approach."
+      },
+      "remaining_access": {
+        "ja": "推定は山麓の駅までで、山頂ではない。登山、ケーブルカーの待ち時間・乗車、山中の移動は含まない。天候・登山道規制を確認。",
+        "en": "The estimate ends at the foothill station, not the summit. Hiking, cable-car waiting/riding and mountain travel are excluded. Check weather and trail restrictions."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-minoo-park",
+      "label": {
+        "ja": "箕面駅（阪急・滝道へのアクセス）",
+        "en": "Minoh Station (Hankyu; waterfall-path access)"
+      },
+      "region": "osaka",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "箕面駅 阪急箕面線, 大阪府箕面市, 日本"
+      },
+      "official_access_url": "https://www.mino-park.jp/access/",
+      "notes": {
+        "ja": "公園公式アクセスが阪急箕面駅、駅から一の橋の公園入口、滝への徒歩移動を区別している。",
+        "en": "The official access page distinguishes Hankyu Minoh Station, the Ichinohashi park entrance and the longer walk to the falls."
+      },
+      "remaining_access": {
+        "ja": "推定は箕面駅までで、大滝ではない。公園入口への移動と、勾配を含む滝道の徒歩移動は別。通行規制を確認。",
+        "en": "The estimate ends at Minoh Station, not the falls. Walking to the entrance and along the graded waterfall path remains separate. Check current restrictions."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-expo-commemoration-park",
+      "label": {
+        "ja": "公園東口駅（大阪モノレール）",
+        "en": "Koen-higashiguchi Station (Osaka Monorail)"
+      },
+      "region": "osaka",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "公園東口駅 大阪モノレール, 大阪府吹田市, 日本"
+      },
+      "official_access_url": "https://www.expo70-park.jp/guide/access/",
+      "notes": {
+        "ja": "公園公式の鉄道アクセスは万博記念公園駅と公園東口駅を指定し、園内地図で東側からのアクセスを示している。",
+        "en": "The official rail access page names Koen-higashiguchi and Banpaku-kinen-koen stations, with the park map showing the eastern approach."
+      },
+      "remaining_access": {
+        "ja": "推定は駅まで。入口での入園手続き、日本庭園の池や芝生までの園内移動は別。開園日と利用条件を確認。",
+        "en": "The estimate ends at the station. Gate admission and walking within the park to Japanese-garden ponds or lawns remain separate. Check opening days and entry conditions."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-nagai-botanical-garden",
+      "label": {
+        "ja": "長居駅（Osaka Metro御堂筋線）",
+        "en": "Nagai Station (Osaka Metro Midosuji Line)"
+      },
+      "region": "osaka",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "長居駅 Osaka Metro 御堂筋線, 大阪市住吉区, 大阪府, 日本"
+      },
+      "official_access_url": "https://botanical-garden.nagai-park.jp/guide/access/",
+      "notes": {
+        "ja": "植物園公式アクセスが地下鉄長居駅の3号出口からの徒歩経路を示し、JR長居駅と区別している。",
+        "en": "The garden access page specifies the approach from Osaka Metro Nagai Station exit 3, separately from JR Nagai Station."
+      },
+      "remaining_access": {
+        "ja": "推定は地下鉄駅まで。植物園への屋外徒歩移動、入園手続き、池や樹林への園内移動は別。",
+        "en": "The estimate ends at the metro station. Outdoor walking to the garden, admission and internal walking to the pond and woodland are separate."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-tsurumi-ryokuchi",
+      "label": {
+        "ja": "鶴見緑地・中央口",
+        "en": "Tsurumi Ryokuchi — Central Entrance"
+      },
+      "region": "osaka",
+      "kind": "public_entrance",
+      "waypoint": {
+        "address": "花博記念公園鶴見緑地 中央口, 大阪市鶴見区, 大阪府, 日本"
+      },
+      "official_access_url": "https://www.tsurumi-ryokuchi.jp/access.html",
+      "notes": {
+        "ja": "公園公式の写真付きアクセス案内が鶴見緑地駅から横断歩道を経て中央口へ至る経路を示している。",
+        "en": "The official photo access guide shows the route from Tsurumi-ryokuchi Station across the crossing to the Central Entrance."
+      },
+      "remaining_access": {
+        "ja": "中央口から芝生、池、庭園や風車の丘への園内移動は別。丘の勾配と公園の利用規則を確認。",
+        "en": "Walking inside from the Central Entrance to lawns, pond, gardens and the windmill hill is separate. Check gradients and park rules."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-castle-park",
+      "label": {
+        "ja": "大阪城公園駅（JR大阪環状線）",
+        "en": "Osakajokoen Station (JR Osaka Loop Line)"
+      },
+      "region": "osaka",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "大阪城公園駅 JR大阪環状線, 大阪市中央区, 大阪府, 日本"
+      },
+      "official_access_url": "https://www.osakacastlepark.jp/pdf/osakacastle_guidebook_2026.pdf",
+      "notes": {
+        "ja": "公園の2026年公式ガイド地図が大阪城公園駅、駅前広場、公園への進入経路を示している。",
+        "en": "The official 2026 park guide map identifies Osakajokoen Station, its plaza and the approach into the park."
+      },
+      "remaining_access": {
+        "ja": "推定は駅まで。堀沿いの園路・緑地への移動は別で、天守閣までの時間ではない。階段、混雑、有料区域を確認。",
+        "en": "The estimate ends at the station. Walking to moat-side paths and green areas is separate; this is not travel to the castle tower. Check steps, crowds and paid areas."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    },
+    {
+      "spot_id": "osaka-hattori-ryokuchi",
+      "label": {
+        "ja": "緑地公園駅（北大阪急行）",
+        "en": "Ryokuchi-koen Station (Kita-Osaka Kyuko)"
+      },
+      "region": "osaka",
+      "kind": "station_access",
+      "waypoint": {
+        "address": "緑地公園駅 北大阪急行, 大阪府豊中市, 日本"
+      },
+      "official_access_url": "https://hattori-ryokuchi.com/access/",
+      "notes": {
+        "ja": "公園公式アクセスが緑地公園駅から東中央広場への徒歩アクセスを指定している。",
+        "en": "The official park access page specifies the walk from Ryokuchi-koen Station to the East Central Plaza."
+      },
+      "remaining_access": {
+        "ja": "推定は駅まで。公園の広場への移動と、その後の樹林、池、草地への園内移動は別。勾配と施設条件を確認。",
+        "en": "The estimate ends at the station. Walking to the park plaza and onward to woodland, ponds and grass areas is separate. Check gradients and facility conditions."
+      },
+      "checked_on": "2026-11-09",
+      "verification": "OFFICIAL_ACCESS_IDENTITY",
+      "internal_route_ready": false
+    }
+  ]
+}

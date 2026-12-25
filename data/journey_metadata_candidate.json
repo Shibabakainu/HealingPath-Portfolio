@@ -1,0 +1,1828 @@
+[
+  {
+    "spot_id": "kobe-forest-botanical-garden",
+    "spot_name": "神戸市立森林植物園",
+    "arrival_point": {
+      "label": "正門料金所・森林展示館前広場への入園口",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Official map confirms west-side main gate/forecourt. Nearby mapped pedestrian geometry does not identify the ticket gate exactly; an arbitrary path vertex is not accepted.",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S47",
+        "S59"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official map confirms west-side main gate/forecourt. Nearby mapped pedestrian geometry does not identify the ticket gate exactly; an arbitrary path vertex is not accepted. Exact coordinate pair remains null; contextual maps/negative evidence are not coordinate provenance."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "Admission/main entrance precedes the museum forecourt and selected tree areas. Hase Pond, lawn and benches require separate internal access; the gate coordinate remains unresolved."
+    },
+    "experience_area_note": "Admission/main entrance precedes the museum forecourt and selected tree areas. Hase Pond, lawn and benches require separate internal access; the gate coordinate remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "長谷池周辺",
+        "evidence_note": "Official display description identifies pond scenery and pond-edge planting viewed by visitors.",
+        "source_ids": [
+          "S02"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "展示館前広場・展示区",
+        "evidence_note": "Named planted display areas support visual plant observation.",
+        "source_ids": [
+          "S02"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "展示館前広場",
+        "evidence_note": "Named tree species are explicitly described at the main entrance plaza.",
+        "source_ids": [
+          "S02"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S01",
+          "S02"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "展示館前広場・長谷池芝生広場",
+        "evidence_note": "Named plaza/lawn areas support a brief optional stationary pause; not a promise of quietness or vacancy.",
+        "source_ids": [
+          "S02"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S01",
+          "S02"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "園内の雑木林に点在するベンチ",
+        "evidence_note": "The official display-area text explicitly describes benches. Exact bench location/condition and approach remain to be checked.",
+        "source_ids": [
+          "S02"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/shinrin/traffic/train-bus/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify the main pedestrian gate, internal distances to pond/benches and separation from vehicle entrances. No live bus service is encoded. B1R: Official map confirms west-side main gate/forecourt. Nearby mapped pedestrian geometry does not identify the ticket gate exactly; an arbitrary path vertex is not accepted. B1R2 final targeted pass: Exact main pedestrian/tollgate coordinate remains unresolved. City S59 announces a 2026-04-02 change to tollgate, car entry/exit and bus-stop layout; the older diagram/path vertices cannot locate the present pedestrian entry. Use current operator access and city layout information, not an internal coordinate estimate.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S01",
+      "S59"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact main pedestrian/tollgate coordinate remains unresolved. City S59 announces a 2026-04-02 change to tollgate, car entry/exit and bus-stop layout; the older diagram/path vertices cannot locate the present pedestrian entry. Use current operator access and city layout information, not an internal coordinate estimate. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "aina-satoyama-park",
+    "spot_name": "あいな里山公園",
+    "arrival_point": {
+      "label": "藍那歩行者口（駅・自動車料金ゲートとは別）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Official pedestrian-access map distinguishes this gate from the vehicle gate and Aina station. The only nearby mapped entrance inspected belongs to Aina station, so it is rejected.",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S45",
+        "S58"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official pedestrian-access map distinguishes this gate from the vehicle gate and Aina station. The only nearby mapped entrance inspected belongs to Aina station, so it is rejected. Exact coordinate pair remains null; contextual maps/negative evidence are not coordinate provenance."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "Aina pedestrian gate precedes Nagayamon and the selected satoyama/forest area. Station approach, car gate and internal park access are separate; no remaining time or grade is established."
+    },
+    "experience_area_note": "Aina pedestrian gate precedes Nagayamon and the selected satoyama/forest area. Station approach, car gate and internal park access are separate; no remaining time or grade is established.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "中央園地・棚田ゾーン",
+        "evidence_note": "Government visitor map identifies the satoyama/field setting for visual plant observation; not permission to enter cultivated plots.",
+        "source_ids": [
+          "S04"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "森のゾーン",
+        "evidence_note": "Official access distinguishes the forest zone from the terraced-field zone; exact observation stopping place needs field review.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S03",
+          "S04"
+        ]
+      }
+    },
+    "official_visitor_url": "https://kobe-kaikyopark.kkr.mlit.go.jp/access",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "HIGH REVIEW PRIORITY: verify pedestrian-gate coordinate and intended central experience. Official page warns a generic park search can misdirect vehicle visitors; do not merge vehicle and pedestrian entrances. B1R: Official pedestrian-access map distinguishes this gate from the vehicle gate and Aina station. The only nearby mapped entrance inspected belongs to Aina station, so it is rejected. B1R2 final targeted pass: Exact 藍那歩行者口 remains unresolved. Use the official pedestrian-access diagram from Aina station; do not substitute the station entrance or the car fee gate. The official page warns that generic navigation can select the wrong entrance/mode.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S03",
+      "S45"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact 藍那歩行者口 remains unresolved. Use the official pedestrian-access diagram from Aina station; do not substitute the station entrance or the car fee gate. The official page warns that generic navigation can select the wrong entrance/mode. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "suma-rikyu-park",
+    "spot_name": "神戸市立須磨離宮公園",
+    "arrival_point": {
+      "label": "正門（本園）南側歩行者ゲート",
+      "latitude": 34.65159,
+      "longitude": 135.11668,
+      "type": "public_entrance",
+      "rationale": "The official named south main-gate approach and a mapped gate on its pedestrian path agree. This is an entrance stage, not the fountain plaza or a seat.",
+      "source_ids": [
+        "S05",
+        "S06",
+        "S53",
+        "S46"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_ENTRANCE",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S53",
+          "S46",
+          "S05"
+        ],
+        "method": "Exact barrier=gate node 5537867685 v2 on footway 577750100 v1, cross-checked against the official main-gate diagram.",
+        "note": "Official 2025 map locates the main pedestrian gate at the south approach by the pedestrian bridge; the OSM gate lies on that approach. No generic park point or drawn-map coordinate interpolation was used. Current admission/physical access is not field verified."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The mapped south pedestrian gate precedes the carriageway, fountain plaza and Shiomidai rest area. Admission and internal movement remain; seating is not at this coordinate."
+    },
+    "experience_area_note": "The mapped south pedestrian gate precedes the carriageway, fountain plaza and Shiomidai rest area. Admission and internal movement remain; seating is not at this coordinate.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "本園・噴水広場",
+        "evidence_note": "Official facility description identifies public fountain/cascade/canal viewing; operation is not guaranteed.",
+        "source_ids": [
+          "S06"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "本園・バラ園",
+        "evidence_note": "Officially described garden planting supports visual observation.",
+        "source_ids": [
+          "S06"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "正門・馬車道周辺と植物園内の樹木展示",
+        "evidence_note": "Official facility text identifies pine-lined approach and named tree features; different subareas must not be collapsed.",
+        "source_ids": [
+          "S06"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "月見台休憩所",
+        "evidence_note": "Officially described outlook across Osaka Bay; access from gate remains additional effort.",
+        "source_ids": [
+          "S06"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "潮見台休憩所",
+        "evidence_note": "Official source identifies a freely usable rest space; no quietness guarantee.",
+        "source_ids": [
+          "S06"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S05",
+          "S06"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "潮見台休憩所",
+        "evidence_note": "Official source explicitly lists freely usable tables and chairs; availability and approach are unknown.",
+        "source_ids": [
+          "S06"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/rikyu/access/train-bus/",
+    "evidence_checked_date": "2026-10-21",
+    "confidence": "HIGH",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "B1R: official main-gate diagram and mapped south footway gate agree. Recommend approval of this public-entrance candidate only; internal approach to fountain, plants and Shiomidai seating remains separate. No field/current-access guarantee.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved.",
+    "external_access_source_ids": [
+      "S05"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Researcher-approved bounded public arrival coordinate for the future internal adapter; The mapped south pedestrian gate precedes the carriageway, fountain plaza and Shiomidai rest area. Admission and internal movement remain; seating is not at this coordinate. Route quality, opening and accessibility have not been validated. Use official access information if the intended approach cannot be represented.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "sorakuen-garden",
+    "spot_name": "神戸市立相楽園",
+    "arrival_point": {
+      "label": "総ケヤキ造の正門（一般来園者入口）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Official site identifies the visitor main gate; embedded-map center is not substituted for the gate.",
+      "source_ids": [
+        "S07",
+        "S08"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official access establishes the arrival concept, but no unambiguous coordinate for this point was established. Generic pins, viewport centers, unrelated gates and park centroids were rejected."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "Admission at the south main gate precedes the pond garden. Garden paths include local level changes; the exact gate coordinate remains unresolved."
+    },
+    "experience_area_note": "Admission at the south main gate precedes the pond garden. Garden paths include local level changes; the exact gate coordinate remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "池泉回遊式庭園の観賞域",
+        "evidence_note": "Official description identifies a pond garden and viewing features; public viewing without water entry only.",
+        "source_ids": [
+          "S08"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "蘇鉄園・庭園植栽",
+        "evidence_note": "Official site identifies specific planted garden areas.",
+        "source_ids": [
+          "S08"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "大クスノキ周辺",
+        "evidence_note": "Official site identifies a large camphor tree within the garden.",
+        "source_ids": [
+          "S08"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S07",
+          "S08"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S07",
+          "S08"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S07",
+          "S08"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S07",
+          "S08"
+        ]
+      }
+    },
+    "official_visitor_url": "https://sorakuen.com/map/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify gate coordinate directly; nearby OSM entrance points were not attributable to the garden main gate and were rejected. B1R2 final targeted pass: Exact south main-gate coordinate remains unresolved. Use the official access/main-gate diagram and admission information; the nearby mapped building entrance is unrelated, and a garden/address pin is not an internal route target.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S07"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact south main-gate coordinate remains unresolved. Use the official access/main-gate diagram and admission information; the nearby mapped building entrance is unrelated, and a garden/address pin is not an internal route target. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "nunobiki-herb-garden",
+    "spot_name": "神戸布引ハーブ園／ロープウェイ",
+    "arrival_point": {
+      "label": "山頂駅側・展望プラザ（園内の展望地点）",
+      "latitude": 34.71718,
+      "longitude": 135.19125,
+      "type": "experience_entry",
+      "rationale": "B1R2 Option B: select the evidenced nature-experience point itself rather than the upstream station/trail reference. The operator explicitly identifies 展望プラザ after alighting at the top station as a visitor plaza/garden-view area. This is a mapped experience point within the plaza, not an inferred upper-station exit, restaurant doorway or park centroid. Public visitor access is subject to facility admission/operation.",
+      "source_ids": [
+        "S09",
+        "S10",
+        "S56",
+        "S40",
+        "S60",
+        "S61",
+        "S62"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_VIEWPOINT",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S60",
+          "S61",
+          "S62"
+        ],
+        "method": "Exact named viewpoint node 6702793376 v2 (34.7171781, 135.1912469), rounded to five decimals; official facility/views pages identify the same upper plaza.",
+        "note": "The operator explicitly identifies 展望プラザ after alighting at the top station as a visitor plaza/garden-view area. This is a mapped experience point within the plaza, not an inferred upper-station exit, restaurant doorway or park centroid. Public visitor access is subject to facility admission/operation."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "experience_area",
+      "remaining_access_note": "Route destination is now the upper 展望プラザ, where the initial garden/view context is reached. Upstream access remains lower station → ticketing/ropeway → top station → plaza; moving the target does not remove those stages. Other garden slopes, picnic/rest subareas and displays require further movement. No activity automatically starts here. The normal candidate approach uses the ropeway; the S09/S10 hiking-access wording conflict remains unresolved."
+    },
+    "experience_area_note": "Route destination is now the upper 展望プラザ, where the initial garden/view context is reached. Upstream access remains lower station → ticketing/ropeway → top station → plaza; moving the target does not remove those stages. Other garden slopes, picnic/rest subareas and displays require further movement. No activity automatically starts here. The normal candidate approach uses the ropeway; the S09/S10 hiking-access wording conflict remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S09",
+          "S10"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "上部のガーデンエリア",
+        "evidence_note": "Operator describes gardens and visitor garden walks; not available at lower-station arrival point.",
+        "source_ids": [
+          "S10"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S09",
+          "S10"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "山頂の展望プラザ",
+        "evidence_note": "Operator identifies the upper viewing plaza; ascent and garden access are prerequisites.",
+        "source_ids": [
+          "S10"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "園内のピクニックテーブル・東屋周辺",
+        "evidence_note": "Operator identifies public picnic/rest opportunities; not present-quietness or lower-station seating evidence.",
+        "source_ids": [
+          "S10"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S09",
+          "S10"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "園内のピクニックテーブル",
+        "evidence_note": "Operator explicitly permits use of picnic tables/pavilions. Commercial terrace seating restrictions are separate.",
+        "source_ids": [
+          "S10"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobeherb.com/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "MEDIUM",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "B1R staging reference retained as history: ハーブ園山麓駅（ロープウェー乗降位置の参照点、入口ではない） at 34.70451, 135.19378; coordinate sources S40. The operator explicitly identifies 展望プラザ after alighting at the top station as a visitor plaza/garden-view area. This is a mapped experience point within the plaza, not an inferred upper-station exit, restaurant doorway or park centroid. Public visitor access is subject to facility admission/operation. The normal candidate approach uses the ropeway; the S09/S10 hiking-access wording conflict remains unresolved.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved. This final approval promotes the experience-oriented OPTION B candidate selected during B1R2.",
+    "external_access_source_ids": [
+      "S09",
+      "S10",
+      "S60"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Defensible garden-side geographic target for a future internal adapter; researcher-approved bounded target. The adapter must represent the paid ropeway/admission approach and public station exit/plaza connection; if it cannot, use official access guidance instead of a direct walking/driving estimate. No route/mode implementation or live opening is certified.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "nunobiki-falls",
+    "spot_name": "布引の滝",
+    "arrival_point": {
+      "label": "雄滝前・狭ご路も橋の展望地点（歩道橋上）",
+      "latitude": 34.70932,
+      "longitude": 135.19356,
+      "type": "experience_entry",
+      "rationale": "B1R2 Option B: select the evidenced nature-experience point itself rather than the upstream station/trail reference. The unnamed viewpoint is an actual vertex on the named public footbridge, not the waterfall feature or an interpolated bridge center. City S12 explicitly describes viewing Ontaki from the bridge. Selection combines that documented viewing context with inspected footway/bridge geometry; no private/customer restriction tag was found, but current passage is not field verified.",
+      "source_ids": [
+        "S11",
+        "S12",
+        "S50",
+        "S63",
+        "S64"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_VIEWPOINT",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S12",
+          "S63",
+          "S64"
+        ],
+        "method": "Exact viewpoint node 4004596254 v2 (34.7093240, 135.1935648), part of pedestrian bridge way 297907214 v3; five-decimal rounding.",
+        "note": "The unnamed viewpoint is an actual vertex on the named public footbridge, not the waterfall feature or an interpolated bridge center. City S12 explicitly describes viewing Ontaki from the bridge. Selection combines that documented viewing context with inspected footway/bridge geometry; no private/customer restriction tag was found, but current passage is not field verified."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "experience_area",
+      "remaining_access_note": "Route destination is the mapped viewing point on the footbridge in front of Ontaki; the initial waterfall-viewing context is reached there. Hiking/stairs from Shin-Kobe and the former trail guidepost remain upstream access. Other falls, viewpoints and rest areas remain separate. Do not infer a place to pause, seating, easy access or automatic activity start."
+    },
+    "experience_area_note": "Route destination is the mapped viewing point on the footbridge in front of Ontaki; the initial waterfall-viewing context is reached there. Hiking/stairs from Shin-Kobe and the former trail guidepost remain upstream access. Other falls, viewpoints and rest areas remain separate. Do not infer a place to pause, seating, easy access or automatic activity start.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "布引の滝の公的な観賞エリア",
+        "evidence_note": "Official tourism source describes visitor viewing of named falls. Does not imply entry into water, edge safety or low-effort access.",
+        "source_ids": [
+          "S11"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "滝への遊歩道周辺",
+        "evidence_note": "Municipal hiking description supports natural vegetation observation along the visitor route.",
+        "source_ids": [
+          "S12"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S11",
+          "S12"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S11",
+          "S12"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S11",
+          "S12"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S11",
+          "S12"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S11",
+          "S12"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.feel-kobe.jp/facilities/0000000093/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "MEDIUM",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "B1R staging reference retained as history: 新神戸駅北側「布引の滝 350m」道標（登山道への移行点） at 34.70720, 135.19602; coordinate sources S50, S12. The unnamed viewpoint is an actual vertex on the named public footbridge, not the waterfall feature or an interpolated bridge center. City S12 explicitly describes viewing Ontaki from the bridge. Selection combines that documented viewing context with inspected footway/bridge geometry; no private/customer restriction tag was found, but current passage is not field verified.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved. This final approval promotes the experience-oriented OPTION B candidate selected during B1R2.",
+    "external_access_source_ids": [
+      "S12"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Defensible pedestrian-bridge viewing target for a future internal adapter; researcher-approved bounded target. Preserve the hiking/stair approach, public pedestrian mode and bridge passage restrictions; fall back to city hiking/access guidance when the adapter cannot represent that approach. No route safety or current passability is certified.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "kikuseidai",
+    "spot_name": "掬星台",
+    "arrival_point": {
+      "label": "掬星台の展望広場（地図上の展望地点）",
+      "latitude": 34.73395,
+      "longitude": 135.2067,
+      "type": "experience_entry",
+      "rationale": "B1R2 Option B: select the evidenced nature-experience point itself rather than the upstream station/trail reference. The feature names the actual Kikuseidai viewing place, not Hoshi station, a generic mountain/park pin or a claimed gate. The chosen concept is a public experience point within the viewing plaza, not a verified entry/exit doorway. S13 documents public transport and pedestrian access context; present conditions remain unverified.",
+      "source_ids": [
+        "S13",
+        "S41",
+        "S65"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_VIEWPOINT",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S13",
+          "S65"
+        ],
+        "method": "Exact named tourism=viewpoint node 4826443727 v4 (34.7339496, 135.2066961), rounded to five decimals; public lookout context cross-checked with S13.",
+        "note": "The feature names the actual Kikuseidai viewing place, not Hoshi station, a generic mountain/park pin or a claimed gate. The chosen concept is a public experience point within the viewing plaza, not a verified entry/exit doorway. S13 documents public transport and pedestrian access context; present conditions remain unverified."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "experience_area",
+      "remaining_access_note": "Route destination is the Kikuseidai viewing plaza context. Cable/ropeway or other legitimate mountain access and movement from Hoshi station remain upstream; replacing the station reference does not account for them automatically. Other viewpoints and seating remain separate, and activity start is not automatic."
+    },
+    "experience_area_note": "Route destination is the Kikuseidai viewing plaza context. Cable/ropeway or other legitimate mountain access and movement from Hoshi station remain upstream; replacing the station reference does not account for them automatically. Other viewpoints and seating remain separate, and activity start is not automatic.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "greenery_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "掬星台の展望広場",
+        "evidence_note": "Official mountain-tourism source identifies the lookout served by Hoshi station.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "掬星台の展望広場",
+        "evidence_note": "The identified public viewing plaza supports a brief independent stop; congestion/noise, seating and access conditions are not established.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S13"
+        ]
+      }
+    },
+    "official_visitor_url": "https://kobe-rokko.jp/pickup/6477/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "MEDIUM",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "B1R staging reference retained as history: 摩耶ロープウェー星の駅（交通施設参照点、屋外出口ではない） at 34.73362, 135.20596; coordinate sources S41. The feature names the actual Kikuseidai viewing place, not Hoshi station, a generic mountain/park pin or a claimed gate. The chosen concept is a public experience point within the viewing plaza, not a verified entry/exit doorway. S13 documents public transport and pedestrian access context; present conditions remain unverified.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved. This final approval promotes the experience-oriented OPTION B candidate selected during B1R2.",
+    "external_access_source_ids": [
+      "S13"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Defensible public viewing-plaza geographic target for a future internal adapter; researcher-approved bounded target. Preserve the mountain transport/access stages; do not snap to a station or assume a direct vehicle approach. If the adapter cannot represent the intended access mode, use the official access guidance instead. No live route quality is claimed.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "rokko-alpine-botanical-garden",
+    "spot_name": "六甲高山植物園",
+    "arrival_point": {
+      "label": "六甲高山植物園 R05バス停の歩道側乗降場（東入口とは別）",
+      "latitude": 34.76342,
+      "longitude": 135.24194,
+      "type": "transport_transition",
+      "rationale": "Candidate arrival is deliberately revised from the unmapped east gate to an identified R05 platform. It is only a transport transition; researcher must choose this staged scenario or obtain the actual gate.",
+      "source_ids": [
+        "S14",
+        "S51"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_PLATFORM",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S51",
+          "S14"
+        ],
+        "method": "Exact public_transport=platform/highway=bus_stop node 6332833086 v4, ref R05; not the road stop-position.",
+        "note": "OSM platform has a truncated Japanese name but English Rokko Alpine Botanical Garden and ref R05. The opposite platform is a different node (6332283486). Chosen side/direction needs researcher confirmation; east-gate coordinates are still not resolved."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The R05 bus platform is not the east gate. Correct bus direction/platform, public approach, admission and internal movement to the chosen plant/woodland display remain; no extra time or distance is asserted. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback."
+    },
+    "experience_area_note": "The R05 bus platform is not the east gate. Correct bus direction/platform, public approach, admission and internal movement to the chosen plant/woodland display remain; no extra time or distance is asserted. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "高山・山野草の展示区",
+        "evidence_note": "Operator describes planted botanical displays available for visitor observation.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "樹木・紅葉を観賞する園内区画",
+        "evidence_note": "Operator page identifies named trees and seasonal tree displays; access to a specific stop still needs review.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S14"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S14"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.rokkosan.com/hana/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "MEDIUM",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "HIGH REVIEW PRIORITY: decide whether to accept the explicit R05 platform stage or retain an east-gate arrival requiring new coordinate evidence. Confirm platform side/direction and internal experience area; the two platform nodes are distinct. B1R2 final targeted pass: Option-B east garden entrance remains unresolved. The numeric R05 platform is retained only as evidence of upstream transport staging, NOT a final internal destination. Use the operator east/west entrance and mountain access instructions; no inferred gate coordinate.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information. The earlier OPTION B direction is preserved; its experience-oriented target remains unresolved, so the fallback policy is the approved outcome.",
+    "external_access_source_ids": [
+      "S14"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Option-B east garden entrance remains unresolved. The numeric R05 platform is retained only as evidence of upstream transport staging, NOT a final internal destination. Use the operator east/west entrance and mountain access instructions; no inferred gate coordinate. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "rokko-garden-terrace",
+    "spot_name": "六甲ガーデンテラス",
+    "arrival_point": {
+      "label": "六甲ガーデンテラス R07バス停乗降場（R08方面側の参照点）",
+      "latitude": 34.76362,
+      "longitude": 135.24599,
+      "type": "transport_transition",
+      "rationale": "The former vague bus-side visitor entrance becomes an explicitly identified transport platform. It cannot be treated as arrival at the viewing terrace; the chosen direction/scenario needs researcher decision.",
+      "source_ids": [
+        "S15",
+        "S16",
+        "S52"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_PLATFORM",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S52",
+          "S16"
+        ],
+        "method": "Exact public_transport=platform/highway=bus_stop node 6332284285 v4, ref R07, note:en to R08; not a road-center point.",
+        "note": "The official tourism page names this stop. OSM maps a distinct opposite-direction platform (6332284286); bench=no and shelter=no at the chosen platform do not negate terrace seating elsewhere. Public terrace entrance/approach remains separate."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "R07 bus platform (OSM note: to R08) precedes the selected viewing terrace. Mountain transport, crossing/approach and internal walking or steps remain; seating evidence concerns the terrace, not this bus platform. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback."
+    },
+    "experience_area_note": "R07 bus platform (OSM note: to R08) precedes the selected viewing terrace. Mountain transport, crossing/approach and internal walking or steps remain; seating evidence concerns the terrace, not this bus platform. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "見晴らしのテラス・デッキからの遠景",
+        "evidence_note": "Operator identifies views towards the Seto Inland Sea; this is distant visual water observation, not waterside access or audible water.",
+        "source_ids": [
+          "S15"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "コッテージガーデン",
+        "evidence_note": "Operator identifies a planted garden subarea.",
+        "source_ids": [
+          "S36"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S15",
+          "S16"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "見晴らしのテラス・見晴らしのデッキ",
+        "evidence_note": "Official named viewing areas support wider-landscape observation.",
+        "source_ids": [
+          "S15"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "見晴らしのテラス",
+        "evidence_note": "Named terrace supports a brief optional stop; no quietness or vacancy claim.",
+        "source_ids": [
+          "S15"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S15",
+          "S16"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "階段状の見晴らしのテラス",
+        "evidence_note": "Operator explicitly describes sitting on the stepped terrace; not a bench or accessibility guarantee.",
+        "source_ids": [
+          "S15"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.rokkosan.com/gt/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "MEDIUM",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "HIGH REVIEW PRIORITY: decide whether to accept the R07-to-R08 platform stage or obtain an actual terrace entry. Confirm the intended approach; cable/bus, walking and steps are separate. Do not transfer terrace sitting evidence to the unseated bus platform. B1R2 final targeted pass: Option-B public terrace entry remains unresolved. The numeric R07 platform is retained only as staging evidence, NOT a final internal destination. Two nearby unnamed OSM viewpoints could not be unambiguously matched to a selected public terrace/deck entry. Use official access/view-area information.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information. The earlier OPTION B direction is preserved; its experience-oriented target remains unresolved, so the fallback policy is the approved outcome.",
+    "external_access_source_ids": [
+      "S16",
+      "S15"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Option-B public terrace entry remains unresolved. The numeric R07 platform is retained only as staging evidence, NOT a final internal destination. Two nearby unnamed OSM viewpoints could not be unambiguously matched to a selected public terrace/deck entry. Use official access/view-area information. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "sumaura-park",
+    "spot_name": "須磨浦公園",
+    "arrival_point": {
+      "label": "山陽須磨浦公園駅の来訪者出入口（山麓公園へのアクセス参照点）",
+      "latitude": 34.63788,
+      "longitude": 135.10044,
+      "type": "station_reference",
+      "rationale": "The mapped Sumaura-koen station entrance precedes the public foothill pine area. Confirm the exterior approach at the site; mountain ropeway, amusement park and summit are separate destinations and not included.",
+      "source_ids": [
+        "S17",
+        "S18",
+        "S57"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_ENTRANCE",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S42"
+        ],
+        "method": "Named OSM node read from public node XML; rounded to five decimal places.",
+        "note": "B1R recheck: node 13382831678 v1 is railway=train_station_entrance/entrance=yes on station building 583185758 v3 and sidewalk 1459218672 v1. An exterior path exists; no mountain-arrival or whole-park accessibility claim. See S42/S57."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The mapped Sumaura-koen station entrance precedes the public foothill pine area. Confirm the exterior approach at the site; mountain ropeway, amusement park and summit are separate destinations and not included."
+    },
+    "experience_area_note": "The mapped Sumaura-koen station entrance precedes the public foothill pine area. Confirm the exterior approach at the site; mountain ropeway, amusement park and summit are separate destinations and not included.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S17",
+          "S18"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "山麓の松原・桜の植栽域",
+        "evidence_note": "Official park description identifies the coastal grove and planted area.",
+        "source_ids": [
+          "S17"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "松原",
+        "evidence_note": "Officially described black pine/cherry planting supports tree observation.",
+        "source_ids": [
+          "S17"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S17",
+          "S18"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S17",
+          "S18"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S17",
+          "S18"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S17",
+          "S18"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/park/sumaura/",
+    "evidence_checked_date": "2026-10-21",
+    "confidence": "MEDIUM",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "Verify that the mapped station entrance connects to the chosen public foothill area. Do not conflate the recommendation with 須磨浦山上遊園. B1R recheck: node 13382831678 v1 is railway=train_station_entrance/entrance=yes on station building 583185758 v3 and sidewalk 1459218672 v1. An exterior path exists; no mountain-arrival or whole-park accessibility claim. See S42/S57.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved.",
+    "external_access_source_ids": [
+      "S17",
+      "S18"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Researcher-approved bounded public arrival coordinate for the future internal adapter; The mapped Sumaura-koen station entrance precedes the public foothill pine area. Confirm the exterior approach at the site; mountain ropeway, amusement park and summit are separate destinations and not included. Route quality, opening and accessibility have not been validated. Use official access information if the intended approach cannot be represented.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "azur-maiko",
+    "spot_name": "アジュール舞子",
+    "arrival_point": {
+      "label": "西側園路への歩行者アクセス点（西駐車場・管理事務所付近）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Use the west-side pedestrian connection associated with official access, not the management-office address pin or beach center.",
+      "source_ids": [
+        "S19",
+        "S20"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official access establishes the arrival concept, but no unambiguous coordinate for this point was established. Generic pins, viewport centers, unrelated gates and park centroids were rejected."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The west access concept precedes the chosen Azur coastal path/lawn. Exact public entry and bounded ordinary walking segment remain unresolved. Beach sand and neighboring Maiko Park are excluded."
+    },
+    "experience_area_note": "The west access concept precedes the chosen Azur coastal path/lawn. Exact public entry and bounded ordinary walking segment remain unresolved. Beach sand and neighboring Maiko Park are excluded.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "海沿いの公共園路からの眺望",
+        "evidence_note": "Official description explicitly supports sea viewing from the park; no water entry or edge-safety assertion.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "園内の草花・芝生域",
+        "evidence_note": "Official park description identifies coastal plants and flowers.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "舞子の浜の松の景観域",
+        "evidence_note": "Official description identifies restored pine scenery; exact stopping location remains to be checked.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "海沿い園路",
+        "evidence_note": "Official description identifies broad sea, island and bridge views.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "芝生・ピクニック利用域",
+        "evidence_note": "Official park description supports picnic use; a brief independent pause is possible in a suitable public area under ordinary conditions, without a quietness guarantee.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "B1R downgrade: ordinary park/promenade walking is documented, but no specific bounded ordinary low-effort segment with a stopping/turn-back opportunity is evidenced. Walking possibility alone is insufficient; stairs, beach sand and extended paths do not qualify.",
+        "source_ids": [
+          "S19"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S19",
+          "S20"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/azur/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify a pedestrian entry coordinate independently of vehicle access. Do not infer benches, sea conditions, swimming permission or access to every seawall. B1R2 final targeted pass: Exact west pedestrian entry near the west parking/management office remains unresolved. Use Azur-specific official access instructions; the east beach/parking gates and neighboring Maiko Park are not substitutes.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S20"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact west pedestrian entry near the west parking/management office remains unresolved. Use Azur-specific official access instructions; the east beach/parking gates and neighboring Maiko Park are not substitutes. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "maiko-park",
+    "spot_name": "兵庫県立舞子公園",
+    "arrival_point": {
+      "label": "JR舞子駅側歩道橋から芝生広場・プロムナードへ接続する公園側入口",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Operator provides an illustrated station-to-lawn/promenade approach; use the public park connection, not office or bridge-interior attraction.",
+      "source_ids": [
+        "S21"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official access establishes the arrival concept, but no unambiguous coordinate for this point was established. Generic pins, viewport centers, unrelated gates and park centroids were rejected."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The park-side pedestrian-bridge access concept precedes lawn/pine/coastal areas. Exact outdoor connection, stairs and a bounded promenade segment remain unresolved; Azur is not substituted."
+    },
+    "experience_area_note": "The park-side pedestrian-bridge access concept precedes lawn/pine/coastal areas. Exact outdoor connection, stairs and a bounded promenade segment remain unresolved; Azur is not substituted.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "海側プロムナード",
+        "evidence_note": "Operator's park/approach information identifies the coastal promenade and sea setting.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "芝生広場・松林",
+        "evidence_note": "Official site identifies these visitor park areas.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "舞子公園松林",
+        "evidence_note": "Official site identifies a pine-grove feature.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "海側プロムナード",
+        "evidence_note": "Official park context supports sea/bridge landscape viewing.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "芝生広場",
+        "evidence_note": "Official station approach explicitly reaches the public lawn; no present quietness claim.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "B1R downgrade: ordinary park/promenade walking is documented, but no specific bounded ordinary low-effort segment with a stopping/turn-back opportunity is evidenced. Walking possibility alone is insufficient; stairs, beach sand and extended paths do not qualify.",
+        "source_ids": [
+          "S21"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S21"
+        ]
+      }
+    },
+    "official_visitor_url": "https://hyogo-maikopark.jp/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify the park-side entry coordinate and separate it from Azur Maiko. Management-office map center was rejected as entrance evidence. B1R2 final targeted pass: Exact station-side bridge-to-park outdoor entry remains unresolved. Follow the operator photographic station/bridge/stair approach to lawn/promenade. Mapped coastal bridge 舞子２号線 is a different connection, not evidence for this station-side entry. Do not substitute Azur or the paid bridge attraction.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S21"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact station-side bridge-to-park outdoor entry remains unresolved. Follow the operator photographic station/bridge/stair approach to lawn/promenade. Mapped coastal bridge 舞子２号線 is a different connection, not evidence for this station-side entry. Do not substitute Azur or the paid bridge attraction. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "kobe-fruit-flower-park-ozo",
+    "spot_name": "神戸フルーツ・フラワーパーク大沢",
+    "arrival_point": {
+      "label": "園内マップの入園ゲート（道の駅側から中央広場へ）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Select the mapped park visitor gate rather than the hotel point returned by some navigation searches.",
+      "source_ids": [
+        "S22",
+        "S23"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official access establishes the arrival concept, but no unambiguous coordinate for this point was established. Generic pins, viewport centers, unrelated gates and park centroids were rejected."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The illustrated entrance gate precedes the central plaza and chosen flower/pond area; orchards and attractions have separate conditions. Exact pedestrian gate coordinate remains unresolved."
+    },
+    "experience_area_note": "The illustrated entrance gate precedes the central plaza and chosen flower/pond area; orchards and attractions have separate conditions. Exact pedestrian gate coordinate remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "園内マップのコイの池の観賞側",
+        "evidence_note": "Official visitor map identifies a pond within the visitor area. No feeding, touching water or guaranteed access is implied; current perimeter needs review.",
+        "source_ids": [
+          "S23"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "園内の花壇・花の展示域",
+        "evidence_note": "Official map identifies visitor flower/plant areas, distinct from restricted/seasonal orchards.",
+        "source_ids": [
+          "S23"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S22",
+          "S23"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S22",
+          "S23"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "中央広場・多目的広場",
+        "evidence_note": "Official map identifies public plazas/lawn as possible brief-stop areas; not a quietness or seating guarantee.",
+        "source_ids": [
+          "S23"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S22",
+          "S23"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S22",
+          "S23"
+        ]
+      }
+    },
+    "official_visitor_url": "https://fruit-flowerpark.jp/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify the exact pedestrian gate on the older illustrated map. Do not make hotel, car gate, bus stop and orchard interchangeable. B1R2 final targeted pass: Exact illustrated pedestrian admission-gate coordinate remains unresolved. Use official access and park map for the gate toward the central plaza; hotel/facility navigation pins and car/parking access do not identify this pedestrian target.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S22",
+      "S23"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact illustrated pedestrian admission-gate coordinate remains unresolved. Use official access and park map for the gate toward the central plaza; hotel/facility navigation pins and car/parking access do not identify this pedestrian target. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "kobe-sports-park",
+    "spot_name": "神戸総合運動公園",
+    "arrival_point": {
+      "label": "総合運動公園駅（駅施設参照点、駅前広場の出口ではない）",
+      "latitude": 34.68164,
+      "longitude": 135.0758,
+      "type": "station_reference",
+      "rationale": "The station feature is not a confirmed exit or plaza. Public exterior exit, park approach and internal access to trees, lawn or bench-equipped rest areas remain; no stadium activity is inferred.",
+      "source_ids": [
+        "S24",
+        "S26"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_STATION",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S43"
+        ],
+        "method": "Named OSM node read from public node XML; rounded to five decimal places.",
+        "note": "B1R recheck: node 3903196859 v8 is railway=station, not an entrance, exit or plaza. Retained only as an explicitly provisional station reference. See S43."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The station feature is not a confirmed exit or plaza. Public exterior exit, park approach and internal access to trees, lawn or bench-equipped rest areas remain; no stadium activity is inferred. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback."
+    },
+    "experience_area_note": "The station feature is not a confirmed exit or plaza. Public exterior exit, park approach and internal access to trees, lawn or bench-equipped rest areas remain; no stadium activity is inferred. B1R2: the experience-oriented route destination remains unresolved; this coordinate is historical staging evidence only. Use the official-access fallback.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S24",
+          "S26"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "コスモスの丘・園内緑地",
+        "evidence_note": "Official park map identifies flower hill/green visitor areas; seasonal blooms not guaranteed.",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "桜の道・シェードガーデンの樹木域",
+        "evidence_note": "Official map identifies planted visitor subareas; exact observation stop needs review.",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S24",
+          "S26"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "園内の指定休憩所",
+        "evidence_note": "Official rules explicitly identify rest places; a simple independent pause does not imply quietness.",
+        "source_ids": [
+          "S25"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S24",
+          "S26"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "ベンチ等の設置された園内休憩所",
+        "evidence_note": "Operator explicitly states bench-equipped rest areas; exact location/vacancy and route are not established.",
+        "source_ids": [
+          "S25"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/sougou/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify actual public exit and station-plaza connection before routing. Do not route to a stadium gate or treat the whole sports complex as the nature experience. B1R recheck: node 3903196859 v8 is railway=station, not an entrance, exit or plaza. Retained only as an explicitly provisional station reference. See S43. B1R2 final targeted pass: Option-B public park/plaza/nature entry remains unresolved. The station node is retained only as staging evidence, NOT a final internal destination. Official sources identify station-plaza/nature areas, but no unambiguous mapped entry point was established. Use official access/map guidance.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information. The earlier OPTION B direction is preserved; its experience-oriented target remains unresolved, so the fallback policy is the approved outcome.",
+    "external_access_source_ids": [
+      "S24",
+      "S26",
+      "S66"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Option-B public park/plaza/nature entry remains unresolved. The station node is retained only as staging evidence, NOT a final internal destination. Official sources identify station-plaza/nature areas, but no unambiguous mapped entry point was established. Use official access/map guidance. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "hiyodorigoe-forest-park",
+    "spot_name": "ひよどりごえ森林公園",
+    "arrival_point": {
+      "label": "ひよどり台メイン出入口（北園）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "The official map identifies the northwest Hiyodoridai main entry and management office. Nearby Hiyodoridai Park is a different park; no matching exact entrance node was established.",
+      "source_ids": [
+        "S27",
+        "S28",
+        "S48"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "The official map identifies the northwest Hiyodoridai main entry and management office. Nearby Hiyodoridai Park is a different park; no matching exact entrance node was established. Exact coordinate pair remains null; contextual maps/negative evidence are not coordinate provenance."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The Hiyodoridai main-entry concept precedes north-park paths. South-park views require additional movement via the connecting bridge. Exact public entry coordinate remains unresolved."
+    },
+    "experience_area_note": "The Hiyodoridai main-entry concept precedes north-park paths. South-park views require additional movement via the connecting bridge. Exact public entry coordinate remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S27",
+          "S28"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "北園の自然林・植栽域",
+        "evidence_note": "Official park description identifies natural/planted vegetation.",
+        "source_ids": [
+          "S27"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "北園の自然林",
+        "evidence_note": "Official source identifies named tree species.",
+        "source_ids": [
+          "S27"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "南園ひだまりゾーン・展望域",
+        "evidence_note": "Official source identifies southern city/sea views, requiring separate internal access from the candidate north entry.",
+        "source_ids": [
+          "S27"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S27",
+          "S28"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S27",
+          "S28"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S27",
+          "S28"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/park/hiyodori/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "HIGH REVIEW PRIORITY: choose north-only versus north-to-south experience and verify public entry; observed map gates were not confidently tied to it. Current parking notice must be checked again, not frozen as a permanent access attribute. B1R: The official map identifies the northwest Hiyodoridai main entry and management office. Nearby Hiyodoridai Park is a different park; no matching exact entrance node was established. B1R2 final targeted pass: Exact northwest ひよどり台メイン出入口 remains unresolved. Use the official access and north/south park diagram; cemetery gates, neighboring Hiyodoridai Park and generic map centers are not substitutes.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S28",
+      "S48"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact northwest ひよどり台メイン出入口 remains unresolved. Use the official access and north/south park diagram; cemetery gates, neighboring Hiyodoridai Park and generic map centers are not substitutes. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "okusuma-park",
+    "spot_name": "奥須磨公園",
+    "arrival_point": {
+      "label": "奥須磨公園前バス停側の一般来園者入口",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Use a visitor entrance aligned with official park access; no generic nearby building entrance is substituted.",
+      "source_ids": [
+        "S29",
+        "S30"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official access establishes the arrival concept, but no unambiguous coordinate for this point was established. Generic pins, viewport centers, unrelated gates and park centroids were rejected."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The bus-stop-side park entrance concept precedes the selected pond/lawn area. Exact southwest public gate/path connection and local approach remain unresolved."
+    },
+    "experience_area_note": "The bus-stop-side park entrance concept precedes the selected pond/lawn area. Exact southwest public gate/path connection and local approach remain unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "園内の池・小川の観賞域",
+        "evidence_note": "Official park description identifies visitor pond/stream areas; not water entry, fishing entitlement or edge-safety evidence.",
+        "source_ids": [
+          "S29"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "芝生広場・自然観察域",
+        "evidence_note": "Official source identifies public lawn and natural observation areas.",
+        "source_ids": [
+          "S29"
+        ]
+      },
+      "tree_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S29",
+          "S30"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S29",
+          "S30"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "芝生広場",
+        "evidence_note": "Named public lawn supports a brief optional stop under ordinary conditions; no quietness, seating or dry-ground guarantee.",
+        "source_ids": [
+          "S29"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S29",
+          "S30"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S29",
+          "S30"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.kobe-park.or.jp/park/okusuma/access/",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "Verify the pedestrian entrance and a specific public pond-viewing area. Nearby mapped building entrances were not proven to be the park entry; benches remain unknown. B1R2 final targeted pass: Exact bus-stop-side southwest visitor entry remains unresolved. Use official 奥須磨公園前 access/map instructions; unrelated northern building entrances and the park-center pin are not internal targets.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S30"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact bus-stop-side southwest visitor entry remains unresolved. Use official 奥須磨公園前 access/map instructions; unrelated northern building entrances and the park-center pin are not internal targets. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "kabutoyama-forest-park",
+    "spot_name": "兵庫県立甲山森林公園",
+    "arrival_point": {
+      "label": "正面入口（パークセンター・ビジター棟への園路入口）",
+      "latitude": null,
+      "longitude": null,
+      "type": "public_entrance",
+      "rationale": "Official 2025 brochure distinguishes main, south, west, east and north entrances. Main entrance is selected as the public approach to Park Center, rather than an unidentified building door.",
+      "source_ids": [
+        "S31",
+        "S32",
+        "S49"
+      ],
+      "coordinate_status": "UNRESOLVED",
+      "coordinate_evidence": {
+        "source_ids": [],
+        "method": "UNRESOLVED",
+        "note": "Official 2025 brochure distinguishes main, south, west, east and north entrances. Main entrance is selected as the public approach to Park Center, rather than an unidentified building door. Exact coordinate pair remains null; contextual maps/negative evidence are not coordinate provenance."
+      },
+      "review_status": "CANDIDATE_UNREVIEWED",
+      "access_stage_type": "additional_access_required",
+      "remaining_access_note": "The main entrance precedes the park center/visitor building and selected nature subarea. Rest House, ponds and lookout are different internal destinations; seating does not establish a low-effort approach. Exact entry remains unresolved."
+    },
+    "experience_area_note": "The main entrance precedes the park center/visitor building and selected nature subarea. Rest House, ponds and lookout are different internal destinations; seating does not establish a low-effort approach. Exact entry remains unresolved.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "自然観察池・なかよし池などの観賞域",
+        "evidence_note": "Prefectural overview identifies visitor pond areas; exact stopping point and current path condition remain unverified.",
+        "source_ids": [
+          "S32"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "園内自然観察域・芝生域",
+        "evidence_note": "Prefectural overview documents these park subareas.",
+        "source_ids": [
+          "S32"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "森林の園路周辺",
+        "evidence_note": "Government overview depicts the forest park environment; no shade/bench/accessibility inference.",
+        "source_ids": [
+          "S32"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "supported",
+        "area_scope": "展望台",
+        "evidence_note": "Prefectural overview explicitly identifies a viewing platform, reached separately from visitor entry.",
+        "source_ids": [
+          "S32"
+        ]
+      },
+      "independent_pause": {
+        "status": "supported",
+        "area_scope": "園内レストハウス（園内移動後）",
+        "evidence_note": "B1R: official brochure Rest House photograph explicitly shows public tables/bench seating. Supports a brief optional pause in that identified subarea, not current quietness/vacancy, main-entrance co-location or low-effort access.",
+        "source_ids": [
+          "S49"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S31",
+          "S32"
+        ]
+      },
+      "seated_rest": {
+        "status": "supported",
+        "area_scope": "園内レストハウス（園内移動後）",
+        "evidence_note": "B1R: official brochure Rest House photograph visibly documents tables/benches; this is stronger than a rest-house label alone. Condition, vacancy and the internal approach remain unverified.",
+        "source_ids": [
+          "S49"
+        ]
+      }
+    },
+    "official_visitor_url": "https://kabutoyama-park.com/access",
+    "evidence_checked_date": "2026-10-22",
+    "confidence": "LOW",
+    "review_status": "CANDIDATE_UNREVIEWED",
+    "researcher_notes": "HIGH REVIEW PRIORITY: main entrance is a park-path entry, separate from the Park Center/visitor building; exact public coordinate remains unresolved. Official 2025 brochure Rest House photograph explicitly documents tables/benches, supporting seated rest/pause only there after internal movement. Ponds, lookout and summit are separate; no low-effort approach is inferred. B1R2 final targeted pass: Exact 正面入口 public park-path connection remains unresolved. Use official access and the labeled main-entrance diagram; visitor-building, south/west/east/north entrances and address-map center are distinct.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22: the EXTERNAL_NAVIGATION_FALLBACK runtime policy is approved. Exact arrival coordinates and uncertain metadata details remain CANDIDATE_UNREVIEWED; this policy approval does not approve those details or authorize provisional/staging coordinates as internal targets. Use the documented official access information.",
+    "external_access_source_ids": [
+      "S31",
+      "S49"
+    ],
+    "runtime_route_status": "EXTERNAL_NAVIGATION_FALLBACK",
+    "runtime_route_note": "Exact 正面入口 public park-path connection remains unresolved. Use official access and the labeled main-entrance diagram; visitor-building, south/west/east/north entrances and address-map center are distinct. Fallback means link to the documented official access information; no coordinate-based route or internal time estimate is authorized by this artifact.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  },
+  {
+    "spot_id": "shukugawa-riverside-greenway",
+    "spot_name": "夙川河川敷緑地",
+    "arrival_point": {
+      "label": "こほろぎばし西詰（公道から歩道橋への接続点）",
+      "latitude": 34.74355,
+      "longitude": 135.32863,
+      "type": "experience_entry",
+      "rationale": "Replaces the customer-only south ticket-gate candidate with a traceable public pedestrian-bridge entry in the actual river corridor. Approval recommendation is limited to this named entry, not every riverbank segment.",
+      "source_ids": [
+        "S33",
+        "S34",
+        "S35",
+        "S54",
+        "S55"
+      ],
+      "coordinate_status": "CANDIDATE_OSM_BRIDGE_ENDPOINT",
+      "coordinate_evidence": {
+        "source_ids": [
+          "S54",
+          "S55",
+          "S35"
+        ],
+        "method": "West endpoint node 1583517892 v2 of named pedestrian bridge way 144858542 v4, shared with public residential road 144860216 v3; five-decimal rounding.",
+        "note": "City visitor guidance identifies Kohorogi Bridge as a river-corridor landmark. OSM highway=footway/bridge=yes has no private/customer access tag; the endpoint connects to a residential road. This is not a railway ticket gate, lower-bank stair entrance, or bridge centroid. Present passage and bank access are not field verified."
+      },
+      "review_status": "RESEARCHER_APPROVED",
+      "access_stage_type": "experience_area",
+      "remaining_access_note": "This is the public west end of the named pedestrian bridge within the river corridor, not a railway gate or a verified lower-bank entrance. River/trees are the candidate observation context; further movement to a chosen bank and current seasonal controls require checking. Do not stop where passage is obstructed."
+    },
+    "experience_area_note": "This is the public west end of the named pedestrian bridge within the river corridor, not a railway gate or a verified lower-bank entrance. River/trees are the candidate observation context; further movement to a chosen bank and current seasonal controls require checking. Do not stop where passage is obstructed.",
+    "activity_capabilities": {
+      "water_observation": {
+        "status": "supported",
+        "area_scope": "夙川駅界隈の公共河畔観賞域",
+        "evidence_note": "Municipality and operator identify the riverside visitor park; stay outside the river and verify current conditions.",
+        "source_ids": [
+          "S33",
+          "S34"
+        ]
+      },
+      "greenery_observation": {
+        "status": "supported",
+        "area_scope": "駅周辺の河畔植栽域",
+        "evidence_note": "Municipal description identifies riverside planting and public park setting.",
+        "source_ids": [
+          "S33"
+        ]
+      },
+      "tree_observation": {
+        "status": "supported",
+        "area_scope": "松・桜の河畔並木",
+        "evidence_note": "Municipal source identifies pine and cherry planting; no present bloom or shade guarantee.",
+        "source_ids": [
+          "S33"
+        ]
+      },
+      "wide_view_observation": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S33",
+          "S34",
+          "S35"
+        ]
+      },
+      "independent_pause": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S33",
+          "S34",
+          "S35"
+        ]
+      },
+      "short_low_effort_walk": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S33",
+          "S34",
+          "S35"
+        ]
+      },
+      "seated_rest": {
+        "status": "unknown",
+        "area_scope": "UNRESOLVED",
+        "evidence_note": "The checked sources do not establish this capability at a sufficiently specific usable subarea. Absence of evidence is not evidence of absence; researcher/field review is required.",
+        "source_ids": [
+          "S33",
+          "S34",
+          "S35"
+        ]
+      }
+    },
+    "official_visitor_url": "https://www.nishi.or.jp/access/koen/shukugawa.html",
+    "evidence_checked_date": "2026-10-21",
+    "confidence": "MEDIUM",
+    "review_status": "RESEARCHER_APPROVED",
+    "researcher_notes": "B1R: replace the former access=customers railway ticket gate with Kohorogi Bridge west public footbridge/street endpoint. Recommend approval only for this river-corridor experience entry, not lower-bank access or a stopping/seating area. Selected bank, seasonal controls, crowding and river levels still need current checks.",
+    "researcher_decision_note": "Researcher final decision recorded 2026-10-22 from the Phase 4.4B1 Finalization instruction: the existing bounded arrival is an acceptable internal routing target for this Master's prototype; both bounded arrival metadata and the INTERNAL_ROUTE_READY policy are approved. Approval does not certify route safety/accessibility, opening/current conditions, whole-destination coverage, capability suitability or automatic activity start. All remaining-access limitations are preserved.",
+    "external_access_source_ids": [
+      "S33",
+      "S35"
+    ],
+    "runtime_route_status": "INTERNAL_ROUTE_READY",
+    "runtime_route_note": "Researcher-approved bounded public arrival coordinate for the future internal adapter; This is the public west end of the named pedestrian bridge within the river corridor, not a railway gate or a verified lower-bank entrance. River/trees are the candidate observation context; further movement to a chosen bank and current seasonal controls require checking. Do not stop where passage is obstructed. Route quality, opening and accessibility have not been validated. Use official access information if the intended approach cannot be represented.",
+    "runtime_policy_review_status": "RESEARCHER_APPROVED"
+  }
+]

@@ -1,0 +1,265 @@
+{
+  "schema_version": "public-origin-registry-v1",
+  "origins": [
+    {
+      "origin_id": "kobe-sannomiya",
+      "label": {
+        "ja": "神戸三宮（阪急・参照駅）",
+        "en": "Kobe-Sannomiya (Hankyu reference station)"
+      },
+      "region": "kobe",
+      "region_label": {
+        "ja": "神戸・阪神",
+        "en": "Kobe / Hanshin"
+      },
+      "latitude": 34.693145,
+      "longitude": 135.192855,
+      "kind": "public_station_reference",
+      "official_url": "https://www.hankyu.co.jp/station/sannomiya.html",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q124428939",
+      "coordinate_source_revision": 2545144240,
+      "coordinate_precision_degrees": 1e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "kobe-station",
+      "label": {
+        "ja": "神戸駅（JR）",
+        "en": "Kobe Station (JR)"
+      },
+      "region": "kobe",
+      "region_label": {
+        "ja": "神戸・阪神",
+        "en": "Kobe / Hanshin"
+      },
+      "latitude": 34.67944444444444,
+      "longitude": 135.17805555555555,
+      "kind": "public_station_reference",
+      "official_url": "https://eki.jr-odekake.net/top?id=0610145",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q1072984",
+      "coordinate_source_revision": 2565704254,
+      "coordinate_precision_degrees": 0.0002777777777777778,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "rokko",
+      "label": {
+        "ja": "六甲駅（阪急）",
+        "en": "Rokko Station (Hankyu)"
+      },
+      "region": "kobe",
+      "region_label": {
+        "ja": "神戸・阪神",
+        "en": "Kobe / Hanshin"
+      },
+      "latitude": 34.71983889,
+      "longitude": 135.23438889,
+      "kind": "public_station_reference",
+      "official_url": "https://www.hankyu.co.jp/station/rokko.html",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q3970702",
+      "coordinate_source_revision": 2539975942,
+      "coordinate_precision_degrees": 2.77777777778e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "nishinomiya-kitaguchi",
+      "label": {
+        "ja": "西宮北口駅（阪急）",
+        "en": "Nishinomiya-Kitaguchi Station (Hankyu)"
+      },
+      "region": "kobe",
+      "region_label": {
+        "ja": "神戸・阪神",
+        "en": "Kobe / Hanshin"
+      },
+      "latitude": 34.74592222,
+      "longitude": 135.35666389,
+      "kind": "public_station_reference",
+      "official_url": "https://www.hankyu.co.jp/station/nishinomiya_kitaguchi.html",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q7040671",
+      "coordinate_source_revision": 2539979131,
+      "coordinate_precision_degrees": 2.77777777778e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "osaka-umeda",
+      "label": {
+        "ja": "大阪・梅田（JR大阪駅）",
+        "en": "Osaka / Umeda (JR Osaka Station)"
+      },
+      "region": "osaka",
+      "region_label": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "latitude": 34.7025,
+      "longitude": 135.4961111111111,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jr-odekake.net/eki/top?id=0610130",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q801694",
+      "coordinate_source_revision": 2551421083,
+      "coordinate_precision_degrees": 0.0002777777777777778,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "namba",
+      "label": {
+        "ja": "なんば駅（南海）",
+        "en": "Namba Station (Nankai)"
+      },
+      "region": "osaka",
+      "region_label": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "latitude": 34.663411111111,
+      "longitude": 135.50191111111,
+      "kind": "public_station_reference",
+      "official_url": "https://www.nankai.co.jp/traffic/station/namba.html",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q20079977",
+      "coordinate_source_revision": 2565032315,
+      "coordinate_precision_degrees": 2.7777777777778e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "tennoji",
+      "label": {
+        "ja": "天王寺駅（JR）",
+        "en": "Tennoji Station (JR)"
+      },
+      "region": "osaka",
+      "region_label": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "latitude": 34.647361,
+      "longitude": 135.513889,
+      "kind": "public_station_reference",
+      "official_url": "https://eki.jr-odekake.net/premises?id=0620831",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q1132328",
+      "coordinate_source_revision": 2539972945,
+      "coordinate_precision_degrees": 1e-05,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "shin-osaka",
+      "label": {
+        "ja": "新大阪駅（JR）",
+        "en": "Shin-Osaka Station (JR)"
+      },
+      "region": "osaka",
+      "region_label": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "latitude": 34.733611111111,
+      "longitude": 135.5,
+      "kind": "public_station_reference",
+      "official_url": "https://eki.jr-odekake.net/top?id=0610155",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q801438",
+      "coordinate_source_revision": 2551425349,
+      "coordinate_precision_degrees": 0.00027777777777778,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "tokyo-station",
+      "label": {
+        "ja": "東京駅（JR）",
+        "en": "Tokyo Station (JR)"
+      },
+      "region": "tokyo",
+      "region_label": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "latitude": 35.680833333333,
+      "longitude": 139.76694444444,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1039",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q283196",
+      "coordinate_source_revision": 2565702775,
+      "coordinate_precision_degrees": 1e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "shinjuku",
+      "label": {
+        "ja": "新宿駅（JR）",
+        "en": "Shinjuku Station (JR)"
+      },
+      "region": "tokyo",
+      "region_label": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "latitude": 35.69083333333333,
+      "longitude": 139.70027777777779,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=866",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q801447",
+      "coordinate_source_revision": 2566474481,
+      "coordinate_precision_degrees": 2.77778e-06,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "shibuya",
+      "label": {
+        "ja": "渋谷駅（JR）",
+        "en": "Shibuya Station (JR)"
+      },
+      "region": "tokyo",
+      "region_label": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "latitude": 35.658513888889,
+      "longitude": 139.70133055556,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q428811",
+      "coordinate_source_revision": 2565704295,
+      "coordinate_precision_degrees": 0.00027777777777778,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "ikebukuro",
+      "label": {
+        "ja": "池袋駅（JR）",
+        "en": "Ikebukuro Station (JR)"
+      },
+      "region": "tokyo",
+      "region_label": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "latitude": 35.730277777778,
+      "longitude": 139.71138888889,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=108",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q173919",
+      "coordinate_source_revision": 2545155936,
+      "coordinate_precision_degrees": null,
+      "checked_on": "2026-11-09"
+    },
+    {
+      "origin_id": "tachikawa",
+      "label": {
+        "ja": "立川駅（JR）",
+        "en": "Tachikawa Station (JR)"
+      },
+      "region": "tokyo",
+      "region_label": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "latitude": 35.698333333333,
+      "longitude": 139.41388888889,
+      "kind": "public_station_reference",
+      "official_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=958",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Q801501",
+      "coordinate_source_revision": 2539991978,
+      "coordinate_precision_degrees": null,
+      "checked_on": "2026-11-09"
+    }
+  ]
+}

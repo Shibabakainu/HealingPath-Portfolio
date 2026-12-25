@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="healingpath-api-base" content="">
+<title>HealingPath — 新規登録</title>
+<link rel="stylesheet" href="styles.css?v=20261105-home-gallery">
+<link rel="stylesheet" href="product-ui.css?v=20261121-readable-type">
+</head>
+<body class="entry-page product-site">
+  <div class="locale-control" data-i18n-ignore><label for="locale-select">言語 / Language</label><select id="locale-select" data-locale-selector aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></div>
+  <div class="phone">
+    <aside class="auth-visual"><img src="assets/researcher_photos/public/kappa_bridge.webp" alt="研究者撮影の上高地・河童橋のイメージ写真"><div class="auth-visual-copy"><h2>自然との出会いを、<br>あなたのペースで。</h2><p>研究者撮影・許可により使用。おすすめ地点や確認済みの経路の写真ではありません。</p></div></aside>
+    <main class="register-screen">
+      <header class="register-header">
+        <div class="register-step">ステップ1 — プロフィール</div>
+        <h1 class="register-title">あなたのプロフィール</h1>
+        <p class="register-subtitle">自然体験のおすすめに使う、変わりにくい好みだけを教えてください。</p>
+      </header>
+
+      <form class="register-form" id="registerForm" novalidate>
+        <fieldset class="register-section">
+          <legend>基本情報</legend>
+          <label for="participant_username">ユーザー名</label>
+          <input id="participant_username" name="participant_username" type="text" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{2,31}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-help">
+          <p id="username-help">3〜32文字の半角英数字・ハイフン・アンダースコア。先頭は英数字。大文字と小文字は区別しません。</p>
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" placeholder="10〜128文字" required minlength="10" maxlength="128" autocomplete="new-password">
+          <label for="passwordConfirmation">パスワード（確認）</label><input id="passwordConfirmation" name="passwordConfirmation" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+        </fieldset>
+
+        <fieldset class="register-section">
+          <legend>自然の好み</legend>
+          <label>緑の多い場所</label>
+          <div class="preference-row">
+            <label class="preference-option"><input type="radio" name="green_pref" value="low" required><span>少なめ</span></label>
+            <label class="preference-option"><input type="radio" name="green_pref" value="medium"><span>どちらでも</span></label>
+            <label class="preference-option"><input type="radio" name="green_pref" value="high"><span>多い方</span></label>
+          </div>
+          <label>水辺のある場所</label>
+          <div class="preference-row">
+            <label class="preference-option"><input type="radio" name="water_pref" value="low" required><span>なくてもよい</span></label>
+            <label class="preference-option"><input type="radio" name="water_pref" value="medium"><span>どちらでも</span></label>
+            <label class="preference-option"><input type="radio" name="water_pref" value="high"><span>ある方</span></label>
+          </div>
+          <label>開けた空間</label>
+          <div class="preference-row">
+            <label class="preference-option"><input type="radio" name="open_pref" value="low" required><span>少なめ</span></label>
+            <label class="preference-option"><input type="radio" name="open_pref" value="medium"><span>どちらでも</span></label>
+            <label class="preference-option"><input type="radio" name="open_pref" value="high"><span>開放的</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="register-section">
+          <legend>行きやすさ</legend>
+          <label for="travelTime">移動時間の目安</label>
+          <select id="travelTime" name="travel_time" required>
+            <option value="">選択してください</option>
+            <option value="15">15分程度</option>
+            <option value="30">30分程度</option>
+            <option value="60">1時間程度</option>
+            <option value="120">2時間程度</option>
+          </select>
+          <p class="score-note">順位計算の参考値です。厳密な上限ではなく、目安を超える候補も表示されます。現在地からの実際の経路時間は Journey で別に確認します。</p>
+          <label for="transport">普段の移動手段</label>
+          <select id="transport" name="transport_mode" required>
+            <option value="">選択してください</option>
+            <option value="walk">徒歩</option>
+            <option value="bicycle">自転車</option>
+            <option value="public_transport">電車・バス</option>
+            <option value="car">車</option>
+          </select>
+          <label><input type="checkbox" name="consent" required>研究者から受け取った説明書の内容を確認し、参加に同意します（study-consent-v1）。</label>
+        </fieldset>
+
+        <p class="register-error" id="registerError" role="alert"></p>
+        <button class="primary-btn" type="submit">プロフィールを作成する</button>
+        <p class="auth-link">すでにアカウントをお持ちの方は <a href="login.html">ログイン</a></p>
+      </form>
+      <section id="registration-success" hidden><h2>ログインIDが作成されました</h2><p>次回のログインに必要です。控えてから進んでください。メールによる再発行はありません。</p><strong id="participant-created" style="display:block;overflow-wrap:anywhere;font-size:22px"></strong><label><input type="checkbox" id="id-acknowledged">ログインIDを控えました</label><button id="registration-continue" class="primary-btn" disabled>HealingPathへ進む</button></section>
+    </main>
+  </div>
+
+  <script src="localization-messages.js"></script>
+  <script src="spot-display.js"></script>
+  <script src="localization.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="auth-pages.js"></script>
+  <script src="site-ui.js"></script>
+</body>
+</html>

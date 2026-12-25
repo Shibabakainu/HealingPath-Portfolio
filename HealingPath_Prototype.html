@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Optional HTTPS API origin; empty means same-origin (local development derives port 8000). -->
+<meta name="healingpath-api-base" content="">
+<title>HealingPath — インタラクティブプロトタイプ</title>
+<!-- Bump this presentation version when changing CSS/image metadata. -->
+<link rel="stylesheet" href="styles.css?v=20261105-home-gallery">
+<link rel="stylesheet" href="product-ui.css?v=20261121-readable-type">
+<link rel="icon" type="image/svg+xml" href="assets/spots/placeholder.svg">
+<script src="spot-images.js?v=20261113-integrations"></script>
+</head>
+<body class="healingpath-app product-site">
+<div class="locale-control" data-i18n-ignore><label for="locale-select">言語 / Language</label><select id="locale-select" data-locale-selector aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></div>
+
+
+
+<p class="sr-only" id="slabel" role="status">画面 1 / 5 — 気分入力</p>
+
+<p id="auth-loading" role="status">セッションを確認しています。<a href="login.html">ログイン画面へ</a></p>
+<button id="auth-retry" hidden onclick="initializeAuth()">接続・プロフィールを再確認</button>
+<main class="phone app-shell" id="app-main" hidden>
+  <div class="app-context">
+    <span id="participant-label"></span>
+    <button class="logout-btn" onclick="logout()">ログアウト</button>
+  </div>
+
+  <details id="account-controls" hidden><summary>アカウントの削除</summary><form onsubmit="deleteAccount(event)"><label>現在のパスワード<input type="password" name="current_password" autocomplete="current-password" required minlength="10" maxlength="128"></label><label><input type="checkbox" required>アカウントとプロフィールを削除することを確認しました</label><button type="submit">削除する</button></form></details><p id="account-error" role="status"></p>
+  <details id="profile-editor" hidden>
+    <summary>プロフィール設定</summary>
+    <p>長期的な自然環境・移動の好みです。「今の状態」のストレスや疲れとは別に保存します。</p>
+    <form id="profile-form" onsubmit="saveProfile(event)">
+      <fieldset id="profile-fields" disabled>
+        <label>緑の好み（0〜1）<input name="green_pref" type="number" min="0" max="1" step="any" required></label>
+        <label>水辺の好み（0〜1）<input name="water_pref" type="number" min="0" max="1" step="any" required></label>
+        <label>開けた空間の好み（0〜1）<input name="open_pref" type="number" min="0" max="1" step="any" required></label>
+        <p class="score-note">登録時の少なめ・中間・多めは 0.25・0.50・0.75 に対応します。その他の数値もそのまま保存できます。</p>
+        <label>移動時間の目安（分）<input name="max_accept_min" type="number" min="0" step="any" required></label>
+        <p class="score-note">順位計算の参考値です。目安を超える候補も表示されます。現在地からの実際の経路時間は Journey で別に確認します。</p>
+        <label>普段の移動手段<select name="transport_mode"><option value="walk">徒歩</option><option value="bicycle">自転車</option><option value="public_transport">電車・バス</option><option value="car">車</option></select></label>
+        <p class="score-note">徒歩以外の経路は外部ナビで確認します。入力した数値ではなく、保存済みの設定を推薦に使います。</p>
+        <button type="submit">設定を保存する</button>
+      </fieldset>
+    </form>
+    <p id="profile-status" role="status" aria-live="polite"></p>
+    <button type="button" id="profile-retry" onclick="reloadProfile()">保存済みの設定を再読込</button>
+    <section id="personalization-panel" aria-labelledby="personalization-title">
+      <h3 id="personalization-title">おすすめのパーソナライズ</h3>
+      <p>体験後のフィードバックをもとに、登録した自然環境の好みに小さな補正を加えることができます。登録した好み自体は変わりません。</p>
+      <p>初めは無効です。有効にした後の新しい体験の、対象となる回答だけを使います。過去の回答はさかのぼって使いません。いつでも無効化・リセットできます。心理的な診断ではありません。</p>
+      <p>今表示中のおすすめは変わりません。補正は次に新しく作るおすすめに使います。文章による一時的な補正は別に適用されます。</p>
+      <p id="personalization-status" role="status" aria-live="polite">設定を再読込して確認できます。</p>
+      <div id="personalization-values"></div>
+      <button id="personalization-refresh" type="button" onclick="HealingPathPersonalization.refresh()">補正を再読込</button>
+      <button id="personalization-enable" type="button" disabled onclick="HealingPathPersonalization.ask('enable')">有効にする</button>
+      <button id="personalization-disable" type="button" disabled onclick="HealingPathPersonalization.ask('disable')">無効にする</button>
+      <button id="personalization-reset" type="button" disabled onclick="HealingPathPersonalization.ask('reset')">補正をリセット</button>
+      <div id="personalization-confirm" hidden><p id="personalization-confirm-text"></p><button id="personalization-apply" type="button" onclick="HealingPathPersonalization.apply()">確認して実行</button><button type="button" onclick="HealingPathPersonalization.cancel()">キャンセル</button></div>
+    </section>
+  </details>
+  <details id="engagement-settings" hidden>
+    <summary>自然との関わり方（任意）</summary>
+    <p>自然の楽しみ方についての希望です。能力や体力の評価ではありません。おすすめの順位や環境の好みの学習は変えません。</p>
+    <p>自然にふれる：5分を出発点に。少しずつ広げる：条件が合えば15分。もっと自然を楽しむ：条件が合えば30分。休む・短くする・終了する選択が常に優先されます。</p>
+    <p>初めは無効です。有効にした後の自己申告と任意の回答から、広げてみるか尋ねる場合があります。自動では進みません。いつでも前の段階を選べます。</p>
+    <p id="engagement-preview" hidden>デモの非保存プレビューです。学習や体験の証拠には使いません。</p>
+    <p id="engagement-current"></p><p id="engagement-status" role="status" aria-live="polite"></p>
+    <label for="engagement-stage">今の楽しみ方の希望</label><select id="engagement-stage" disabled><option value="discover">自然にふれる</option><option value="explore">少しずつ広げる</option><option value="expand">もっと自然を楽しむ</option></select>
+    <div class="engagement-actions"><button type="button" id="engagement-enable">関わり方の提案を有効にする</button><button type="button" id="engagement-choose">選んだ希望を使う</button><button type="button" id="engagement-disable">関わり方の提案を無効にする</button><button type="button" id="engagement-reset">関わり方の希望をリセット</button><button type="button" id="engagement-reload">関わり方の設定を再確認</button></div>
+  </details>
+  <dialog id="engagement-dialog" aria-labelledby="engagement-confirm-title"><h2 id="engagement-confirm-title">関わり方の設定を確認</h2><p id="engagement-confirm-text"></p><p>前の段階や短い体験もいつでも選べます。体力や登山への適性を判定するものではありません。</p><button type="button" id="engagement-apply">確認して変更する</button><button type="button" id="engagement-cancel">変更せず戻る</button></dialog>
+  <p id="experience-status" role="status" aria-live="polite"></p>
+  <p id="supported-region" class="score-note">研究用の参考値は神戸・阪神の18か所です。出発駅を選ぶ候補探しでは大阪・東京を含む30地点が対象で、移動時間が不明な場合は環境との一致だけを表示します。</p>
+  <!-- Screen container -->
+  <div class="screen-wrap">
+    <div class="screen-slider" id="sw">
+
+      <!-- SCREEN 1: 気分入力 -->
+      <div class="screen is-active">
+        <section id="origin-inputs" class="origin-inputs" aria-labelledby="origin-input-title">
+          <h2 id="origin-input-title">出発地点</h2>
+          <div id="station-fields">
+            <label for="origin-filter">駅名を検索（一覧内）</label>
+            <input id="origin-filter" type="search" autocomplete="off" placeholder="駅名を検索（一覧内）">
+            <label for="departure-origin">出発駅</label>
+            <select id="departure-origin"><option value="">出発駅を選んでください</option></select>
+          </div>
+          <label for="destination-region">目的地の地域</label>
+          <select id="destination-region"><option value="kobe">神戸・阪神</option><option value="osaka">大阪</option><option value="tokyo">東京</option></select>
+          <p id="origin-input-note" class="score-note" data-i18n-ignore></p>
+          <details id="research-options" class="research-options">
+            <summary>詳細設定・研究用の参照条件</summary>
+            <label><input id="research-reference" type="checkbox"> 三宮からの固定参考値を使う（神戸・阪神のみ）</label>
+            <p class="score-note">実際の出発駅を選ぶ機能とは別の研究用設定です。過去の研究条件を再現し、現在の移動時間や現在地を表すものではありません。</p>
+          </details>
+          <p id="origin-registry-status" class="score-note" role="status"></p>
+        </section>
+        <details id="mechanism-overview" class="explanation-panel">
+          <summary>おすすめのしくみ</summary>
+          <div class="explanation-body">
+            <p>登録した好みと今の状態を、5つの環境の必要度に変換して比較します。</p>
+            <ol class="mechanism-steps">
+              <li>今の状態を入力</li><li>登録した環境の好みを反映（デモは標準値）</li>
+              <li>5次元の環境の必要度を計算</li><li>研究者が注釈した場所の環境特徴と比較</li>
+              <li>基準移動時間・難易度・今回の疲労を考慮</li><li>正のスコアを持つ候補を、スコア順に最大6件提示</li>
+              <li>登録参加者は体験後にフィードバック</li><li>設定を有効にした場合のみ、次回の好みに小さな補正</li>
+            </ol>
+            <p>自由記述のAI解析は今回の入力の補助です。場所の選択は決定的な計算で行います。健康への効果や診断を示すものではありません。</p>
+          </div>
+        </details>
+        <label for="emotion-text" class="score-note">今の気持ちや、過ごしたい環境を教えてください</label>
+        <textarea id="emotion-text" maxlength="1000" aria-describedby="text-disclosure" autocomplete="off" placeholder="例：今日は疲れているので、静かで緑の多い場所でゆっくり過ごしたいです。"></textarea>
+        <p id="text-disclosure" class="score-note" style="margin:6px 0 16px">入力した文章は、状態や環境の希望を分析するために外部AIサービスへ送信される場合があります。個人を特定できる情報は入力しないでください。文章は今回の入力にのみ補助的に反映し、空欄でも推薦できます。</p>
+        <p class="score-note">文章解析は日本語で評価済みです。英語入力の解析精度は未検証です。文章は空欄でも、スライダーと好みで推薦できます。</p>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:3px"><span>ストレス度</span><span id="sv">7</span></div>
+          <input id="stress-slider" type="range" min="0" max="10" value="7" oninput="document.getElementById('sv').textContent=this.value" style="width:100%;accent-color:#1a7a4a">
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:3px"><span>認知疲労度</span><span id="fv">6</span></div>
+          <input id="fatigue-slider" type="range" min="0" max="10" value="6" oninput="document.getElementById('fv').textContent=this.value" style="width:100%;accent-color:#1a7a4a">
+        </div>
+        <div style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:3px"><span>一人で過ごしたい</span><span id="social-value">0</span><span>人と過ごしたい</span></div>
+          <input id="social-slider" type="range" min="-5" max="5" step="1" value="0" oninput="document.getElementById('social-value').textContent=this.value" style="width:100%;accent-color:#1a7a4a">
+        </div>
+        <div id="recommendation-error" role="alert" style="min-height:18px;color:#c62828;font-size:18px;text-align:center;margin:-8px 0 8px"></div>
+        <button id="recommendation-button" class="primary-btn" disabled onclick="fetchRecommendations()">スポットを探す →</button>
+      </div>
+
+      <!-- SCREEN 2: 推薦一覧 -->
+      <div class="screen results-screen">
+        <button class="back-link" onclick="goTo(0)">← 入力画面へ戻る</button>
+        <div id="state-summary" class="state-summary">現在の入力状態</div>
+        <section id="origin-result-summary" class="state-summary" hidden aria-live="polite"></section>
+        <p id="analysis-summary" class="score-note" role="status" hidden></p>
+        <header class="results-heading">
+          <div><p class="section-eyebrow">KOBE / HANSHIN</p><h1>あなたへのおすすめ</h1></div>
+          <span id="result-count" class="result-count">候補数</span>
+        </header>
+        <p class="results-intro">環境とのマッチと、移動時間・難易度を合わせたおすすめ順です。</p>
+        <p id="result-status" class="score-note" role="status"></p>
+        <button id="result-retry" class="result-retry" type="button" onclick="reviewRecommendationInputs()" hidden>入力・プロフィール設定を確認する</button>
+        <div id="recommendations-container" class="recommendation-grid" aria-live="polite"><p class="empty-detail">気分入力画面から、おすすめを取得してください。</p></div>
+        <p id="result-reference-note" class="score-note">スコアは候補を比較するための指標です。移動時間と難易度は研究用の設定値です。</p>
+      </div>
+
+      <!-- SCREEN 3: スポット詳細 -->
+      <div class="screen detail-screen">
+        <div class="detail-topbar">
+          <button class="back-link" onclick="goTo(1)">← おすすめ一覧へ</button>
+        </div>
+        <div class="detail-layout">
+          <div id="detail-image" class="detail-hero"><div class="empty-detail">おすすめ一覧からスポットを選ぶと写真と詳細が表示されます。</div></div>
+          <section class="detail-info" aria-labelledby="detail-spot-name">
+            <p id="detail-rank" class="detail-rank">スポット詳細</p>
+            <h1 id="detail-spot-name" class="detail-title">スポットを選択してください</h1>
+            <p id="detail-area" class="spot-area"></p>
+            <p id="detail-description" class="detail-description">おすすめ一覧からスポットを選ぶと詳細が表示されます。</p>
+            <div id="detail-facts" class="spot-facts"></div>
+            <section class="detail-score-section">
+              <h2>おすすめの理由</h2>
+              <p id="detail-analysis-summary" class="score-note" hidden></p>
+              <div id="detail-scores" class="score-list"></div>
+              <p id="detail-explanation" class="recommendation-explanation"></p>
+              <div id="detail-mechanism"></div>
+              <p id="detail-reference-note" class="score-note">スコアは候補を比較するための指標です。移動時間と難易度は研究用の設定値です。</p>
+            </section>
+          </section>
+        </div>
+        <div class="detail-secondary">
+          <section class="detail-environment">
+            <h2>環境の特徴</h2>
+            <p class="score-note">研究者が注釈した5つの環境属性（0〜1）</p>
+            <div id="detail-vector" class="environment-values"></div>
+          </section>
+          <section id="origin-detail-access" class="journey-panel" hidden></section>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Journey Guidance (activities deferred to Phase 4.4B3) -->
+      <div class="screen journey-screen">
+        <button class="back-link" onclick="goTo(2)">← スポット詳細へ</button>
+        <p class="section-eyebrow">アクセスと自然体験</p><h1>アクセスを確認して、自分のペースで</h1>
+        <h2 id="journey-spot-name">スポットを選択してください</h2>
+        <p id="journey-source" class="state-summary" data-i18n-ignore></p>
+        <p class="experience-capability score-note" data-i18n-ignore></p>
+        <div id="journey-guard" class="journey-panel" role="status">
+          <p>おすすめ一覧からスポットを選んでください。</p>
+          <button class="primary-btn" onclick="goTo(1)">おすすめ一覧へ戻る</button>
+        </div>
+        <div id="journey-content" hidden>
+          <details id="journey-travel" open><summary>移動・地図・アクセス情報</summary><div class="journey-grid">
+            <section class="journey-panel">
+              <h2>出発駅と移動方法</h2>
+              <label for="journey-mode">確認する移動方法</label>
+              <select id="journey-mode"><option value="walking">徒歩</option><option value="transit">電車・バス（外部ナビ）</option><option value="bicycling">自転車（外部ナビ）</option><option value="driving">車（外部ナビ）</option><option value="external">外部ナビで確認</option></select>
+              <p>設定した移動時間：<strong id="journey-limit"></strong></p>
+              <h3>追加の徒歩確認（対応地点のみ）</h3>
+              <p id="journey-disclosure">対応する場所では、ボタンを押した場合のみ現在地からの徒歩経路を確認できます。位置情報は一時的に使い、保存しません。経路計算ではHealingPathを経由してGoogleに送信し、地図表示でもGoogleが処理します。出発駅からの道順とは別です。</p>
+              <button id="journey-locate" class="text-button" disabled>現在地から確認</button>
+              <p id="journey-status" role="status" aria-live="polite"></p>
+              <button id="journey-show-reference" class="back-link">三宮からの参考移動時間を見る</button>
+              <p id="journey-reference" class="score-note" hidden></p>
+            </section>
+            <section class="journey-panel">
+              <div id="journey-summary" hidden>
+                <h2>現在地からの徒歩概算</h2>
+                <dl class="journey-facts"><dt>徒歩時間</dt><dd id="journey-duration"></dd><dt>徒歩距離</dt><dd id="journey-distance"></dd></dl>
+                <p id="journey-practicality"></p><p id="journey-provider" class="score-note"></p>
+                <p id="journey-walking-warning" class="journey-warning">徒歩経路は試験提供の情報で、歩道や歩行者向け経路が明確でない場合があります。現地の案内・通行状況を確認してください。</p>
+              </div>
+              <div id="journey-map-wrap" hidden><div id="journey-map" data-i18n-external aria-label="選択したスポットへの徒歩経路の地図"></div></div>
+              <p id="journey-map-message" class="score-note" role="status"></p>
+              <h2>入口・現地までのアクセス</h2><p id="journey-access-note"></p>
+              <div class="journey-links"><a id="journey-external" target="_blank" rel="noopener noreferrer">外部ナビで開く</a><a id="journey-official" target="_blank" rel="noopener noreferrer">公式アクセス情報</a></div>
+            </section>
+          </div>
+          </details>
+          <section class="journey-panel journey-transition" id="activity-panel" hidden>
+            <h2>到着と過ごし方の確認</h2>
+            <p id="activity-access"></p>
+            <p>経路や地図から到着を自動判定しません。記載の体験場所へ移動し、現地案内と利用状況を確認した上で選べます。</p>
+            <label><input type="checkbox" id="activity-arrived"> 体験する場所に着き、そこで過ごせることを自分で確認しました</label>
+            <fieldset id="activity-readiness"><legend>今はどのように過ごしたいですか？</legend>
+              <button type="button" data-readiness="rest">少し休みたい</button><button type="button" data-readiness="short">短く体験したい</button>
+              <button type="button" data-readiness="continue">予定どおり続ける</button><button type="button" data-readiness="stop">今日はここまで</button>
+            </fieldset>
+            <label for="activity-duration">過ごす時間の目安</label><select id="activity-duration"><option value="5">5分</option><option value="15">15分</option><option value="30">30分</option></select>
+            <p class="score-note">時間は目安です。いつでも短く切り上げられます。効果や必要な時間を示すものではありません。</p>
+            <p id="activity-status" role="status" aria-live="polite"></p>
+            <div id="activity-output" hidden><h3 id="activity-title"></h3><p id="activity-time"></p>
+              <h4 id="activity-checklist-title">小さな自然体験のチェックリスト</h4>
+              <p class="score-note">チェックは任意のメモです。保存されず、活動完了や好みの学習の根拠にはしません。途中で休んだり、終了して構いません。</p>
+              <ol id="activity-checklist" aria-labelledby="activity-checklist-title">
+                <li><label><input type="checkbox"><span>現地の案内を確認し、通行を妨げず安全に過ごせる場所を選びます。</span></label></li>
+                <li><label><input type="checkbox"><span id="activity-instruction"></span></label></li>
+                <li><label><input type="checkbox"><span>今の気分や疲れを確かめ、続ける・休む・終えるを自分で選びます。</span></label></li>
+              </ol>
+              <p id="activity-area"></p>
+              <details><summary>この過ごし方を表示した理由</summary><p id="activity-reason"></p></details>
+              <p id="activity-limitations" class="score-note"></p><div id="activity-alternatives" class="journey-links"></div>
+            </div>
+            <button type="button" id="activity-stop">案内を終了する</button>
+            <button type="button" id="activity-back">移動・アクセス情報へ戻る</button>
+          </section>
+          <section id="engagement-guidance" class="journey-panel" hidden><h3>あなたのペースで選べる目安</h3><p id="engagement-guidance-text" role="status" aria-live="polite"></p><button id="engagement-duration" type="button" hidden>この時間の既存の候補を確認する</button><p class="score-note">任意の提案です。到着の申告や過ごし方の選択は、活動を完了した証拠ではありません。</p></section>
+          <button id="journey-reflection" class="primary-btn" onclick="goTo(4)">振り返り画面へ</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: 振り返り -->
+      <div class="screen">
+        <div style="text-align:center;margin-bottom:15px">
+          <div style="font-size:28px;margin-bottom:4px">🌿</div>
+          <h1 class="reflection-title">今回の体験を振り返る</h1>
+          <div id="reflection-spot-name" style="font-size:18px;color:var(--muted);margin-top:2px">選択したスポット — 体験の振り返り</div>
+        </div>
+        <div style="background:#e8f5e9;border-radius:12px;padding:14px;text-align:center;margin-bottom:15px">
+          <div style="font-size:20px;font-weight:700;color:#1b5e20;margin-bottom:5px">体験後の振り返り</div>
+          <div style="font-size:18px;color:var(--muted);line-height:1.8">今回の場所や移動、過ごし方について任意で回答できます。医療・治療の効果を測定する質問ではありません。</div>
+        </div>
+        <p class="experience-capability score-note" data-i18n-ignore></p>
+        <section id="feedback-card"><h3>今回の体験へのフィードバック</h3>
+          <p data-account-feedback>回答は任意です。実際に経験した範囲で答え、未体験・対象外の項目は「回答しない」で構いません。画面だけを試すオンライン評価とは別です。</p>
+          <p data-account-feedback>到着はご自身の申告です。送信すると1回の最終回答として保存され、後から編集できません。好みの補正は、有効にしている場合に条件を満たす回答からのみ更新されます。</p>
+          <p id="feedback-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <button id="feedback-process-retry" type="button" hidden onclick="HealingPathFeedback.retry()">好みの更新を再試行</button>
+          <form id="feedback-form" hidden onsubmit="HealingPathFeedback.review(event)"><fieldset id="feedback-fields"></fieldset><button id="feedback-preview" type="submit">回答内容を確認</button></form>
+          <div id="feedback-review" hidden><div id="feedback-review-values"></div><button id="feedback-send" type="button" onclick="HealingPathFeedback.save()">この内容で送信</button><button id="feedback-edit" type="button" onclick="HealingPathFeedback.edit()">編集に戻る</button></div>
+          <button id="feedback-reload" type="button" onclick="HealingPathFeedback.reload()">保存状況を再確認</button>
+        </section>
+        <section id="engagement-invitation" class="journey-panel" hidden><h3>楽しみ方を少し広げてみますか？</h3><p id="engagement-invitation-text"></p><p>最近の2件の到着・過ごし方の自己申告と、満足・活動・移動についての回答から表示しています。完了・能力の証明ではありません。数値条件は研究上の仮定です。</p><button type="button" id="engagement-accept">提案を確認する</button><button type="button" id="engagement-decline">今の希望のままにする</button></section>
+        <button class="primary-btn" style="margin-top:10px" onclick="startNewExperience()">もう一度使う 🌿</button>
+      </div>
+
+    </div><!-- end screen-slider -->
+  </div><!-- end screen-wrap -->
+
+  <div id="dots" hidden></div>
+</main>
+
+<!-- <div class="hint"> スポットカード・絵文字・スライダー・チェックボックス</div> -->
+
+<script src="localization-messages.js"></script>
+<script src="spot-display.js"></script>
+<script src="localization.js"></script>
+<script src="spot-gallery.js"></script>
+<script src="auth-client.js"></script>
+<script src="directions.js"></script>
+<script src="profile-state.js"></script>
+<script src="experience-state.js"></script>
+<script src="feedback.js"></script>
+<script src="personalization-ui.js"></script>
+<script src="explanation.js"></script>
+<script src="activity.js?v=20261023-b3"></script>
+<script src="journey.js?v=20261023-experience"></script>
+<script src="engagement-guidance.js"></script>
+<script src="engagement-ui.js"></script>
+<script src="origin-ui.js"></script>
+<script src="site-ui.js"></script>
+<script src="maps-ui.js"></script>
+<script src="access-map.js"></script>
+<script src="navigation-state.js"></script>
+<script>
+var cur=0;
+var lbls=['気分入力','スポット推薦一覧','スポット詳細','移動とアクセス','体験の振り返り'];
+
+function focusCurrentScreen(){
+  const screen=document.querySelector('.screen.is-active'),target=screen.querySelector('h1,h2')||screen;
+  target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+}
+function goTo(n){
+  if(n>=2&&!selectedRecommendation)n=1;
+  if(n>=2&&recommendationContext&&currentRecommendations.length===0)n=1;
+  var previous=cur;
+  cur=Math.max(0,Math.min(4,n));
+  if(previous!==cur&&!window.HealingPathNavigation?.isRestoring())window.HealingPathNavigation?.clearNotice();
+  if(cur===4&&previous!==4)HealingPathFeedback.enter();
+  if(previous===3&&cur!==3) HealingPathJourney.reset();
+  document.querySelectorAll('.screen').forEach(function(screen,index){
+    screen.hidden=index!==cur;
+    screen.classList.toggle('is-active',index===cur);
+  });
+  document.getElementById('slabel').textContent='画面 '+(cur+1)+' / 5 — '+lbls[cur];
+  updateDots();
+  if(cur===3&&previous!==3&&!window.HealingPathNavigation?.isRestoring()) HealingPathJourney.enter();
+  if(previous!==cur){
+    window.scrollTo(0,0);
+    focusCurrentScreen();
+  }
+  window.dispatchEvent(new CustomEvent("healingpath:screenchange",{detail:cur}));
+}
+function nextScreen(){goTo(cur+1);}
+function prevScreen(){goTo(cur-1);}
+
+function updateDots(){
+  var d=document.getElementById('dots');
+  d.innerHTML='';
+  for(var i=0;i<5;i++){
+    var s=document.createElement('span');
+    s.className='dot';
+    s.style.width=(i===cur?'20px':'8px');
+    s.style.background=(i===cur?'#1a7a4a':'#a5d6a7');
+    s.setAttribute('onclick','goTo('+i+')');
+    d.appendChild(s);
+  }
+}
+
+const API_BASE_URL=HealingPathAuth.apiBase;
+const DEFAULT_PROFILE={green_pref:0.7,water_pref:0.6,open_pref:0.5};
+const DEFAULT_MAX_ACCEPT_MIN=60;
+var selectedRecommendation=null,currentAnalysis=null,currentUserNeedVector=[],currentRecommendations=[],recommendationContext=null,recommendationRequestVersion=0;
+var activeProfile=HealingPathProfile.create(HealingPathAuth),authReady=false,profileBusy=false,profileRenderedRevision=null;
+var activeExperience=HealingPathExperience.create(HealingPathAuth,experienceError);
+function experienceError(error){
+  if(error.status===401){window.HealingPathNavigation?.signout();authReady=false;HealingPathSite.clear();HealingPathOrigin.clear();HealingPathEngagement.clear();activeProfile.clear();HealingPathPersonalization.clear();HealingPathFeedback.reset();activeExperience.clear();HealingPathJourney.reset();selectedRecommendation=null;currentRecommendations=[];recommendationContext=null;currentAnalysis=null;currentUserNeedVector=[];recommendationRequestVersion++;HealingPathAuth.loginRequired();return;}
+  document.getElementById('experience-status').textContent='体験記録を更新できませんでした。接続を確認し、操作をやり直してください。終了した体験を変更する場合は、もう一度スポットを探してください。';
+}
+async function endExperience(reason){if(!HealingPathAuth.demo())await activeExperience.end(reason);}
+function getRecommendationSettings(){
+  if(HealingPathAuth.demo())return {profile:DEFAULT_PROFILE,max_accept_min:60,source:'demo',transport_mode:'walking'};
+  if(!activeProfile.get())throw new Error('Profile required');
+  return HealingPathAuth.settings(activeProfile.get());
+}
+document.getElementById('profile-editor').addEventListener('toggle',function(){if(this.open&&authReady&&!HealingPathAuth.demo())HealingPathPersonalization.refresh();});
+function renderProfile(value){
+  HealingPathPersonalization.clear();
+  if(document.getElementById('profile-editor').open)HealingPathPersonalization.refresh();
+  profileRenderedRevision=value.revision;
+  const form=document.getElementById('profile-form');
+  for(const key of ['green_pref','water_pref','open_pref','max_accept_min','transport_mode'])form.elements[key].value=String(value[key]);
+  document.getElementById('profile-fields').disabled=false;
+  document.getElementById('profile-status').textContent='保存済みの設定（更新番号 '+value.revision+'）';
+  HealingPathSite.refreshAuth();
+}
+function invalidateProfileJourney(){
+  HealingPathOrigin.clear();
+  HealingPathFeedback.reset();
+  activeExperience.clear();
+  recommendationRequestVersion++;HealingPathJourney.reset();selectedRecommendation=null;currentRecommendations=[];recommendationContext=null;currentAnalysis=null;currentUserNeedVector=[];
+  document.getElementById('detail-mechanism').replaceChildren();
+  document.getElementById('recommendations-container').replaceChildren();renderAnalysisSummary('analysis-summary');renderAnalysisSummary('detail-analysis-summary');goTo(0);
+}
+function profileError(error){
+  activeProfile.clear();HealingPathPersonalization.clear();profileRenderedRevision=null;invalidateProfileJourney();document.getElementById('recommendation-button').disabled=true;document.getElementById('profile-fields').disabled=true;
+  if(error.status===401){window.HealingPathNavigation?.signout();authReady=false;HealingPathAuth.loginRequired();return;}
+  document.getElementById('profile-status').textContent='プロフィールを確認できません。保存済みの設定を再読込してからお試しください。';
+}
+async function reloadProfile(){
+  if(HealingPathAuth.demo()||profileBusy)return;profileBusy=true;document.getElementById('recommendation-button').disabled=true;
+  try{renderProfile(await activeProfile.load(true));document.getElementById('recommendation-button').disabled=!authReady;}
+  catch(error){profileError(error);}finally{profileBusy=false;}
+}
+async function saveProfile(event){
+  event.preventDefault();if(HealingPathAuth.demo()||profileBusy)return;
+  const form=event.currentTarget;if(!form.checkValidity())return;
+  const input=Object.fromEntries(['green_pref','water_pref','open_pref','max_accept_min'].map(k=>[k,Number(form.elements[k].value)]));input.transport_mode=form.elements.transport_mode.value;
+  try{HealingPathProfile.validate({...input,revision:activeProfile.get()?.revision});}catch(error){document.getElementById('profile-status').textContent='入力した数値と移動手段を確認してください。';return;}
+  profileBusy=true;document.getElementById('profile-fields').disabled=true;document.getElementById('recommendation-button').disabled=true;
+  try{renderProfile(await activeProfile.save(input));invalidateProfileJourney();document.getElementById('profile-status').textContent='設定を保存しました。今の状態や文章は変更していません。';document.getElementById('recommendation-button').disabled=false;}
+  catch(error){
+    if(error.status===409){
+      try{renderProfile(await activeProfile.load(true));invalidateProfileJourney();document.getElementById('profile-status').textContent='別の操作で設定が変更されました。最新の設定を表示しています。必要であれば編集し直して保存してください。';document.getElementById('recommendation-button').disabled=false;}
+      catch(refreshError){profileError(refreshError);}
+    }else{profileError(error);if(error.status===403)document.getElementById('profile-status').textContent='確認情報が更新された可能性があります。再読込後、編集し直してください。';}
+  }finally{profileBusy=false;}
+}
+async function verifyParticipant(refresh=false){
+  if(HealingPathAuth.demo())return;
+  try{const identity=await HealingPathAuth.request('/api/auth/me');const value=await activeProfile.load(refresh);if(profileRenderedRevision!==value.revision)renderProfile(value);document.getElementById('participant-label').textContent=identity.participant_username;}
+  catch(error){profileError(error);throw error;}
+}
+async function initializeAuth(){
+  try{await HealingPathAuth.request('/api/auth/me');HealingPathAuth.setDemo(false);}catch(error){if(error.status===401)HealingPathAuth.setDemo(true);else{document.getElementById('auth-loading').textContent='接続を確認してください。';document.getElementById('auth-retry').hidden=false;return;}}
+  if(location.protocol==='file:'&&!HealingPathAuth.demo()){location.replace('login.html');return;}
+  try{await verifyParticipant();authReady=true;document.getElementById('participant-label').textContent=HealingPathAuth.demo()?'デモモード':document.getElementById('participant-label').textContent;document.getElementById('account-controls').hidden=HealingPathAuth.demo();document.getElementById('profile-editor').hidden=HealingPathAuth.demo();document.getElementById('recommendation-button').disabled=false;document.getElementById('auth-loading').hidden=true;document.getElementById('auth-retry').hidden=true;document.querySelector('.app-shell').hidden=false;HealingPathEngagement.initialize();document.getElementById('recommendation-button').disabled=true;await HealingPathNavigation.initialize();document.getElementById('recommendation-button').disabled=false;}
+  catch(error){document.getElementById('auth-loading').textContent='接続またはプロフィールを確認できません。再確認するかログイン画面へ戻ってください。';document.getElementById('auth-retry').hidden=false;}
+}
+function formatPercent(value){
+  return Math.round(value*100)+'%';
+}
+
+function describeLevel(value){
+  if(value<=3) return '低';
+  if(value<=6) return '中';
+  return '高';
+}
+
+function describeSocialNeed(value){
+  if(value<=-2) return '一人で過ごしたい傾向';
+  if(value<=1) return '中立';
+  return '人と過ごしたい傾向';
+}
+
+function buildStateSummary(state){
+  return '現在の入力状態 — ストレス'+describeLevel(state.stress_level)+'・認知疲労'+describeLevel(state.cognitive_fatigue)+'・'+describeSocialNeed(state.social_need);
+}
+
+function buildAnalysisSummary(analysis){
+  if(!analysis||analysis.status==='not_requested') return '';
+  if(analysis.status==='fallback') return '文章の解析を利用できなかったため、スライダーと基本設定を使っておすすめを表示しています。';
+  if(analysis.status==='no_change') return analysis.reason_code==='clamped'?
+    '文章の補助情報は範囲の上限・下限に達しているため追加調整せず、スライダーと基本設定を使って推薦しました。':
+    '文章から追加の調整は行わず、スライダーと基本設定を使って推薦しました。';
+  var changes=[];
+  [['stress_level','ストレス度'],['cognitive_fatigue','疲労度'],['social_need','人との過ごし方']].forEach(function(field){
+    if(analysis.actual_state_delta[field[0]]!==0) changes.push(field[1]+'を'+analysis.baseline_state[field[0]]+'から'+analysis.effective_state[field[0]]);
+  });
+  [['green_pref','緑の希望'],['water_pref','水辺の希望'],['open_pref','開放感の希望']].forEach(function(field){
+    if(analysis.actual_profile_delta[field[0]]!==0) changes.push(field[1]+'を'+analysis.baseline_profile[field[0]].toFixed(2)+'から'+analysis.effective_profile[field[0]].toFixed(2));
+  });
+  return '入力した文章の補助情報から、今回は'+changes.join('、')+'に調整して推薦を計算しました。スライダーの表示値と保存済み設定は変更していません。';
+}
+
+function renderAnalysisSummary(id){
+  var element=document.getElementById(id);
+  element.textContent=HealingPathI18n.t('integration.analysis.'+(currentAnalysis?.status||'not_requested'))+' '+buildAnalysisSummary(currentAnalysis);
+  element.hidden=!element.textContent;
+  element.dataset.analysisStatus=currentAnalysis?currentAnalysis.status:'not_requested';
+}
+
+function buildExplanation(recommendation){
+  var messages=[];
+  if(recommendation.match_score>=0.85){
+    messages.push('現在の状態との環境適合度が高いスポットです。');
+  }
+  if(recommendation.feasibility>=0.80){
+    messages.push('移動時間と難易度の面でも実行しやすい候補です。');
+  }else if(recommendation.match_score>=0.85){
+    messages.push('環境との適合度は高いですが、移動時間や難易度により実行可能性が下がっています。');
+  }
+  if(messages.length===0){
+    messages.push('環境適合度と実行可能性を合わせて算出した候補です。');
+  }
+  if(currentAnalysis&&currentAnalysis.status==='applied'&&currentUserNeedVector.length===5){
+    var stateDelta=currentAnalysis.actual_state_delta;
+    var prefDelta=currentAnalysis.actual_profile_delta;
+    var index=prefDelta.water_pref||stateDelta.stress_level?1:
+      prefDelta.green_pref||stateDelta.cognitive_fatigue?0:stateDelta.social_need?3:4;
+    var label=['緑','水辺','樹木密度','静けさ','開放感'][index];
+    messages.push('今回の'+label+'ニーズは'+currentUserNeedVector[index].toFixed(2)+'、このスポットの'+label+'の研究注釈は'+recommendation.spot_vector[index].toFixed(2)+'です。順位は環境マッチと移動時間・難易度による実行可能性を合わせて算出しています。');
+  }
+  return messages.join('');
+}
+
+function reviewRecommendationInputs(){
+  goTo(0);
+  if(!HealingPathAuth.demo())document.getElementById('profile-editor').open=true;
+  else document.getElementById('stress-slider').focus();
+}
+
+function renderRecommendations(recommendations){
+  if(recommendationContext?.contract==='origin-recommendations-v1'){HealingPathOrigin.renderResults();return;}
+  HealingPathOrigin.legacyView();
+  var container=document.getElementById('recommendations-container');
+  container.innerHTML='';
+
+  const status=recommendationContext.status;
+  const messages={ok:'',partial:'現在の条件で正のスコアを持つ候補は'+recommendations.length+'件です。0点の候補は補っていません。',
+    no_match:'現在の条件に合う候補地が見つかりませんでした。移動時間の目安や自然環境の好みを確認して、もう一度お試しください。',
+    insufficient_need:'今回の入力では、現在のモデルで環境の優先度を決められませんでした。今の状態や自然環境の好みを確認し、必要に応じて入力し直してください。'};
+  document.getElementById('result-status').textContent=messages[status]||'';
+  document.getElementById('result-status').dataset.status=status;
+  document.getElementById('result-retry').hidden=status==='ok';
+  document.querySelector('.results-intro').hidden=recommendations.length===0;
+  document.getElementById('result-count').textContent=recommendations.length?'Top '+recommendations.length:'候補 0件';
+  recommendations.forEach(function(recommendation){
+    var card=document.createElement('article');
+    card.className='recommendation-card'+(recommendation.rank===1?' top-recommendation':'');
+    card.dataset.spotId=recommendation.spot_id;
+    card.setAttribute('aria-labelledby','spot-title-'+recommendation.spot_id);
+    card.appendChild(createSpotImage(recommendation,false));
+    var content=createElement(card,'div','recommendation-card-content');
+    var heading=createElement(content,'header','recommendation-card-heading');
+    var title=createElement(heading,'h2','spot-title',recommendation.spot_name);
+    title.id='spot-title-'+recommendation.spot_id;
+    createElement(heading,'p','spot-area',recommendation.area);
+    createElement(content,'p','spot-description',recommendation.description);
+    renderSpotFacts(createElement(content,'div','spot-facts'),recommendation,true);
+    HealingPathSite.features(content,recommendation.spot_vector);
+    createElement(content,'p','card-match-summary',buildExplanation(recommendation).split('。')[0]+'。');
+    renderScores(createElement(content,'div','score-list'),recommendation);
+    HealingPathExplanation.render(content,recommendation.spot_id,recommendationContext.explanation,buildExplanation(recommendation));
+    HealingPathSite.secondaryScores(content);
+    var button=createElement(content,'button','primary-btn detail-button','詳しく見る →');
+    button.type='button';
+    button.setAttribute('aria-label',recommendation.spot_name+'の詳細を見る');
+    button.addEventListener('click',function(){selectRecommendation(recommendation);});
+    container.appendChild(card);
+  });
+}
+
+function createElement(parent,tag,className,text){
+  var element=document.createElement(tag);
+  element.className=className;
+  if(text!==undefined) element.textContent=text;
+  if(parent) parent.appendChild(element);
+  return element;
+}
+
+// Presentation metadata is independent of the recommendation engine.
+function createSpotImage(recommendation,isHero){
+  return HealingPathGallery.create(recommendation,isHero);
+}
+
+function renderSpotFacts(container,recommendation,compact=false){
+  container.replaceChildren();
+  HealingPathOrigin.summary(container,recommendation,compact);
+}
+
+function renderScores(container,recommendation){
+  container.replaceChildren();
+  [['環境マッチ',recommendation.match_score],['実行可能性',recommendation.feasibility],['総合スコア',recommendation.final_score]].forEach(function(score,index){
+    var row=createElement(container,'div','score-item'+(index===2?' final-score':''));
+    var label=createElement(row,'div','score-label');
+    createElement(label,'span','',score[0]);
+    createElement(label,'strong','',formatPercent(score[1]));
+    var progress=createElement(row,'progress','score-progress');
+    progress.max=1;
+    progress.value=score[1];
+    progress.setAttribute('aria-label',score[0]+' '+formatPercent(score[1]));
+  });
+}
+
+function updateSpotDetail(recommendation){
+  if(recommendationContext?.contract==='origin-recommendations-v1'){HealingPathOrigin.renderDetail(recommendation);return;}
+  HealingPathOrigin.legacyView();
+  renderAnalysisSummary('detail-analysis-summary');
+  document.getElementById('detail-rank').textContent='#'+recommendation.rank+(recommendation.rank===1?' おすすめ':'');
+  document.getElementById('detail-image').replaceChildren(createSpotImage(recommendation,true));
+  document.getElementById('detail-area').textContent=recommendation.area;
+  document.getElementById('detail-spot-name').textContent=recommendation.spot_name;
+  document.getElementById('detail-description').textContent=recommendation.description;
+  renderSpotFacts(document.getElementById('detail-facts'),recommendation);
+  renderScores(document.getElementById('detail-scores'),recommendation);
+  document.getElementById('detail-explanation').textContent=buildExplanation(recommendation);
+  var mechanism=document.getElementById('detail-mechanism');mechanism.replaceChildren();
+  HealingPathExplanation.render(mechanism,recommendation.spot_id,recommendationContext.explanation);
+  var vector=document.getElementById('detail-vector');
+  vector.replaceChildren();
+  ['緑','水辺','樹木密度','静けさ','開放感'].forEach(function(label,index){
+    var attribute=createElement(vector,'div','environment-value');
+    createElement(attribute,'span','',label);
+    createElement(attribute,'strong','',recommendation.spot_vector[index].toFixed(2));
+  });
+  document.getElementById('reflection-spot-name').textContent=recommendation.spot_name+' — 体験の振り返り';
+  HealingPathOrigin.renderAccess(recommendation);
+}
+
+async function selectRecommendation(recommendation){
+  recommendation=currentRecommendations.find(function(item){return item.spot_id===recommendation.spot_id;});
+  if(!recommendation) return;
+  const token=recommendationRequestVersion;
+  try{if(!HealingPathAuth.demo())await activeExperience.patch({selected_spot_id:recommendation.spot_id});}catch(error){return;}
+  if(token!==recommendationRequestVersion)return;
+  HealingPathJourney.reset();
+  selectedRecommendation=recommendation;
+  updateSpotDetail(recommendation);
+  document.querySelector('.detail-screen').scrollTop=0;
+  goTo(2);
+}
+
+async function fetchRecommendations(){
+  if(!authReady||profileBusy)return;
+  var button=document.getElementById('recommendation-button');
+  if(button.disabled)return;
+  button.disabled=true;
+  const authVersion=recommendationRequestVersion;
+  try{await verifyParticipant(true);}catch(error){document.getElementById("recommendation-error").textContent='セッションまたはプロフィールを確認できません。';return;}
+  if(authVersion!==recommendationRequestVersion){button.disabled=!authReady||(!HealingPathAuth.demo()&&!activeProfile.get())||profileBusy;return;}
+  var errorElement=document.getElementById('recommendation-error');
+  if(location.protocol==='file:'){
+    button.disabled=false;
+    errorElement.textContent='APIを利用するには、ローカルサーバーを起動して http://127.0.0.1:5500/HealingPath_Prototype.html を開いてください。';
+    return;
+  }
+  var state={
+    stress_level:Number(document.getElementById('stress-slider').value),
+    cognitive_fatigue:Number(document.getElementById('fatigue-slider').value),
+    social_need:Number(document.getElementById('social-slider').value)
+  };
+  var settings=getRecommendationSettings();
+  var requestBody={
+    state:state,
+    profile:settings.profile,
+    max_accept_min:settings.max_accept_min
+  };
+  var text=document.getElementById('emotion-text').value;
+  if(Array.from(text).length>1000){
+    button.disabled=false;
+    errorElement.textContent='文章は1000文字以内で入力してください。';
+    return;
+  }
+  if(text.trim()) requestBody.emotion_text=text.trim();
+  try{HealingPathOrigin.selection();}catch(error){button.disabled=false;errorElement.textContent=HealingPathI18n.t('origin.choose');return;}
+  try{await endExperience('new_experience');}catch(error){button.disabled=false;return;}
+  if(authVersion!==recommendationRequestVersion){button.disabled=!authReady||(!HealingPathAuth.demo()&&!activeProfile.get())||profileBusy;return;}
+  var requestVersion=++recommendationRequestVersion;
+  HealingPathNavigation.clearNotice();
+  HealingPathFeedback.reset();
+  HealingPathJourney.reset();selectedRecommendation=null;currentRecommendations=[];recommendationContext=null;
+
+  button.disabled=true;
+  button.textContent='分析中...';
+  button.setAttribute('aria-busy','true');
+  errorElement.textContent='';
+
+  try{
+    var data;
+    if(!HealingPathOrigin.selection().legacy){
+      activeExperience.clear();
+      data=await HealingPathOrigin.request(state,text.trim());
+      if(requestVersion!==recommendationRequestVersion)return;
+      HealingPathOrigin.accept(data);
+      if(!HealingPathAuth.demo())activeExperience.adopt(data);
+      currentAnalysis=data.analysis;currentUserNeedVector=data.user_need_vector;
+      currentRecommendations=[...data.recommendations,...data.environmental_discovery];
+      recommendationContext={contract:data.contract,status:data.status,experience_id:data.experience_id||null,effective_state:data.analysis.effective_state,
+        effective_profile:data.analysis.effective_profile,max_accept_min:data.max_accept_min,transport_mode:'transit'};
+      document.getElementById('experience-status').textContent='';
+      renderAnalysisSummary('analysis-summary');renderRecommendations(currentRecommendations);
+      document.getElementById('state-summary').textContent=buildStateSummary(data.analysis.effective_state);
+      goTo(1);return;
+    }
+    HealingPathOrigin.clear();
+    if(!HealingPathAuth.demo())data=await activeExperience.submit(state,text.trim());
+    else{
+    var response=await fetch(API_BASE_URL+'/api/recommendations',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(requestBody)
+    });
+    if(!response.ok){
+      throw new Error('HTTP '+response.status);
+    }
+    data=await response.json();
+    }
+    if(requestVersion!==recommendationRequestVersion) return;
+    HealingPathExperience.validateResults(data);
+
+    currentAnalysis=data.analysis||null;
+    currentUserNeedVector=data.user_need_vector||[];
+    currentRecommendations=data.recommendations;
+    const canonical=data.profile_context;
+    recommendationContext={status:data.status,explanation:data.explanation||null,experience_id:data.experience_id||null,effective_state:currentAnalysis?currentAnalysis.effective_state:state,
+      effective_profile:currentAnalysis?currentAnalysis.effective_profile:settings.profile,
+      max_accept_min:canonical?canonical.max_accept_min:settings.max_accept_min,transport_mode:canonical?HealingPathAuth.settings({...canonical,...canonical.base}).transport_mode:settings.transport_mode};
+    document.getElementById('experience-status').textContent='';
+    renderAnalysisSummary('analysis-summary');
+    renderRecommendations(data.recommendations);
+    var settingsSummary=settings.source==='registered'?'保存済みプロフィール設定':
+      settings.source==='demo'?'デモ標準設定':'プロフィール未確認のため標準設定';
+    document.getElementById('state-summary').textContent=buildStateSummary(currentAnalysis?currentAnalysis.effective_state:state)+' — '+settingsSummary;
+    goTo(1);
+  }catch(error){
+    if(requestVersion!==recommendationRequestVersion) return;
+    errorElement.textContent=error.status===429?HealingPathI18n.t('origin.rate_limit'):'おすすめの取得に失敗しました。バックエンドが起動しているか確認してください。';
+  }finally{
+    button.disabled=!authReady||(!HealingPathAuth.demo()&&!activeProfile.get())||profileBusy;
+    button.textContent='スポットを探す →';
+    button.setAttribute('aria-busy','false');
+  }
+}
+
+function clearTextAnalysis(){
+  recommendationRequestVersion++;
+  document.getElementById('emotion-text').value='';
+  currentAnalysis=null;
+  currentUserNeedVector=[];
+  renderAnalysisSummary('analysis-summary');
+  renderAnalysisSummary('detail-analysis-summary');
+}
+
+function resetExperienceUI(){
+  window.HealingPathNavigation?.clear();
+  HealingPathSite.clear();
+  HealingPathOrigin.clear();
+  HealingPathFeedback.reset();
+  activeExperience.clear();document.getElementById('experience-status').textContent='';
+  HealingPathJourney.reset();currentRecommendations=[];recommendationContext=null;
+  clearTextAnalysis();
+  selectedRecommendation=null;
+  document.getElementById('recommendations-container').replaceChildren();
+  document.getElementById('state-summary').textContent='現在の入力状態';
+  document.getElementById('detail-explanation').textContent='';
+  document.getElementById('detail-mechanism').replaceChildren();
+  document.getElementById('detail-scores').replaceChildren();
+  document.getElementById('detail-image').replaceChildren(createElement(null,'div','empty-detail','おすすめ一覧からスポットを選ぶと写真と詳細が表示されます。'));
+  goTo(0);
+}
+async function startNewExperience(){try{await endExperience('new_experience');resetExperienceUI();}catch(error){}}
+
+async function logout(){
+  try{await endExperience('logout');if(!HealingPathAuth.demo())await HealingPathAuth.write('/api/auth/logout');HealingPathNavigation.signout();resetExperienceUI();activeProfile.clear();HealingPathPersonalization.clear();HealingPathEngagement.clear();authReady=false;HealingPathAuth.setDemo(false);location.replace('login.html');}
+  catch(error){if(error.status===401||error.status===403){resetExperienceUI();activeProfile.clear();HealingPathPersonalization.clear();HealingPathEngagement.clear();authReady=false;HealingPathAuth.loginRequired();}else document.getElementById('account-error').textContent='ログアウトできませんでした。接続を確認してください。';}
+}
+async function deleteAccount(event){
+  event.preventDefault();const form=event.currentTarget;if(!form.checkValidity())return;
+  try{await HealingPathAuth.write('/api/auth/me',{password:form.elements.current_password.value},'DELETE');HealingPathNavigation.signout();resetExperienceUI();activeProfile.clear();HealingPathPersonalization.clear();HealingPathEngagement.clear();authReady=false;HealingPathAuth.setDemo(false);location.replace('login.html');}
+  catch(error){document.getElementById('account-error').textContent=error.status===401?'パスワードまたはセッションを確認してください。':error.status===403?'確認情報を更新して再度お試しください。':'削除できませんでした。接続を確認してください。';}
+  finally{form.elements.current_password.value='';}
+}
+document.addEventListener('keydown',function(e){
+  if(document.querySelector('dialog[open]'))return;
+  if(e.target.closest('input,textarea,select,button,a')) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp') return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') nextScreen();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') prevScreen();
+  if(e.key>='1'&&e.key<='5') goTo(parseInt(e.key)-1);
+});
+
+HealingPathJourney.initialize({apiBase:API_BASE_URL,getSettings:getRecommendationSettings,
+  routeRequest:function(body){return HealingPathAuth.demo()?null:activeExperience.route(body);},
+  onActivity:function(body){if(!HealingPathAuth.demo())activeExperience.patch(body).catch(function(){});},
+  getSelection:function(){return recommendationContext&&selectedRecommendation&&currentRecommendations.some(function(item){return item.spot_id===selectedRecommendation.spot_id;})?selectedRecommendation:null;},
+  getSnapshot:function(){return recommendationContext;}});
+goTo(0);
+initializeAuth();
+HealingPathOrigin.initialize();
+window.addEventListener('focus',function(){if(authReady&&!HealingPathAuth.demo())verifyParticipant().catch(function(){});});
+setInterval(function(){if(authReady&&!HealingPathAuth.demo())verifyParticipant().catch(function(){});},60000);
+window.addEventListener('pageshow',function(event){if(event.persisted)initializeAuth();});
+window.addEventListener('resize',function(){goTo(cur);});
+</script>
+</body>
+</html>

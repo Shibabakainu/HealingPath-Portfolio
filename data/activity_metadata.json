@@ -1,0 +1,352 @@
+[
+  {
+    "spot_id": "kobe-forest-botanical-garden",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "長谷池周辺"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "展示館前広場・展示区"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "展示館前広場"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "展示館前広場・長谷池芝生広場"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "園内の雑木林に点在するベンチ"
+      }
+    ]
+  },
+  {
+    "spot_id": "aina-satoyama-park",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "中央園地・棚田ゾーン"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "森のゾーン"
+      }
+    ]
+  },
+  {
+    "spot_id": "suma-rikyu-park",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "本園・噴水広場"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "本園・バラ園"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "正門・馬車道周辺と植物園内の樹木展示"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "月見台休憩所"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "潮見台休憩所"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "潮見台休憩所"
+      }
+    ]
+  },
+  {
+    "spot_id": "sorakuen-garden",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "池泉回遊式庭園の観賞域"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "蘇鉄園・庭園植栽"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "大クスノキ周辺"
+      }
+    ]
+  },
+  {
+    "spot_id": "nunobiki-herb-garden",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "上部のガーデンエリア"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "山頂の展望プラザ"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "園内のピクニックテーブル・東屋周辺"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "園内のピクニックテーブル"
+      }
+    ]
+  },
+  {
+    "spot_id": "nunobiki-falls",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "布引の滝の公的な観賞エリア"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "滝への遊歩道周辺"
+      }
+    ]
+  },
+  {
+    "spot_id": "kikuseidai",
+    "supported": [
+      {
+        "capability": "wide_view_observation",
+        "area": "掬星台の展望広場"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "掬星台の展望広場"
+      }
+    ]
+  },
+  {
+    "spot_id": "rokko-alpine-botanical-garden",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "高山・山野草の展示区"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "樹木・紅葉を観賞する園内区画"
+      }
+    ]
+  },
+  {
+    "spot_id": "rokko-garden-terrace",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "見晴らしのテラス・デッキからの遠景"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "コッテージガーデン"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "見晴らしのテラス・見晴らしのデッキ"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "見晴らしのテラス"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "階段状の見晴らしのテラス"
+      }
+    ]
+  },
+  {
+    "spot_id": "sumaura-park",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "山麓の松原・桜の植栽域"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "松原"
+      }
+    ]
+  },
+  {
+    "spot_id": "azur-maiko",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "海沿いの公共園路からの眺望"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "園内の草花・芝生域"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "舞子の浜の松の景観域"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "海沿い園路"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "芝生・ピクニック利用域"
+      }
+    ]
+  },
+  {
+    "spot_id": "maiko-park",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "海側プロムナード"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "芝生広場・松林"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "舞子公園松林"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "海側プロムナード"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "芝生広場"
+      }
+    ]
+  },
+  {
+    "spot_id": "kobe-fruit-flower-park-ozo",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "園内マップのコイの池の観賞側"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "園内の花壇・花の展示域"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "中央広場・多目的広場"
+      }
+    ]
+  },
+  {
+    "spot_id": "kobe-sports-park",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "コスモスの丘・園内緑地"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "桜の道・シェードガーデンの樹木域"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "園内の指定休憩所"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "ベンチ等の設置された園内休憩所"
+      }
+    ]
+  },
+  {
+    "spot_id": "hiyodorigoe-forest-park",
+    "supported": [
+      {
+        "capability": "greenery_observation",
+        "area": "北園の自然林・植栽域"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "北園の自然林"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "南園ひだまりゾーン・展望域"
+      }
+    ]
+  },
+  {
+    "spot_id": "okusuma-park",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "園内の池・小川の観賞域"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "芝生広場・自然観察域"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "芝生広場"
+      }
+    ]
+  },
+  {
+    "spot_id": "kabutoyama-forest-park",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "自然観察池・なかよし池などの観賞域"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "園内自然観察域・芝生域"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "森林の園路周辺"
+      },
+      {
+        "capability": "wide_view_observation",
+        "area": "展望台"
+      },
+      {
+        "capability": "independent_pause",
+        "area": "園内レストハウス（園内移動後）"
+      },
+      {
+        "capability": "seated_rest",
+        "area": "園内レストハウス（園内移動後）"
+      }
+    ]
+  },
+  {
+    "spot_id": "shukugawa-riverside-greenway",
+    "supported": [
+      {
+        "capability": "water_observation",
+        "area": "夙川駅界隈の公共河畔観賞域"
+      },
+      {
+        "capability": "greenery_observation",
+        "area": "駅周辺の河畔植栽域"
+      },
+      {
+        "capability": "tree_observation",
+        "area": "松・桜の河畔並木"
+      }
+    ]
+  }
+]
